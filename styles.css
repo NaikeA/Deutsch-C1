@@ -311,6 +311,6 @@ footer a{color:var(--green)}.article-plural{display:block;min-height:16px;color:
 .verb-print-controls button{width:auto;margin:0;padding:8px 12px}
 .verb-print-controls [role=status]{color:var(--muted);font-size:.8rem}
 
-@keyframes timer-start-pulse{0%,100%{background:#fff3c4;border-color:#a56500;box-shadow:0 0 0 0 rgba(165,101,0,.08)}50%{background:#ffdf7e;border-color:#a56500;box-shadow:0 0 0 4px rgba(165,101,0,.16)}}
-.section-timer button.timer-start-reminder{color:#674000;font-weight:700;animation:timer-start-pulse 1.8s ease-in-out infinite}
+@keyframes timer-start-flash{0%,49%{background:#ffce32;color:#382500;border-color:#8a5300;box-shadow:0 0 0 3px #ffce3266}50%,100%{background:#0d6b4f;color:#fff;border-color:#0d6b4f;box-shadow:none}}
+.section-timer button.timer-start-reminder{color:#674000;font-weight:700;animation:timer-start-flash 1.2s steps(1,end) infinite}
 @media(prefers-reduced-motion:reduce){.section-timer button.timer-start-reminder{animation:none;background:#ffdf7e;border-color:#a56500;box-shadow:0 0 0 2px rgba(165,101,0,.16)}}

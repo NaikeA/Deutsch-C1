@@ -313,4 +313,4 @@ footer a{color:var(--green)}.article-plural{display:block;min-height:16px;color:
 
 @keyframes timer-start-flash{0%,49%{background:#ffce32;color:#382500;border-color:#8a5300;box-shadow:0 0 0 3px #ffce3266}50%,100%{background:#0d6b4f;color:#fff;border-color:#0d6b4f;box-shadow:none}}
 .section-timer button.timer-start-reminder{color:#674000;font-weight:700;animation:timer-start-flash 1.2s steps(1,end) infinite}
-@media(prefers-reduced-motion:reduce){.section-timer button.timer-start-reminder{animation:none;background:#ffdf7e;border-color:#a56500;box-shadow:0 0 0 2px rgba(165,101,0,.16)}}
+@media(prefers-reduced-motion:reduce){.section-timer button.timer-start-reminder{animation:timer-start-flash 2.4s steps(1,end) infinite}}

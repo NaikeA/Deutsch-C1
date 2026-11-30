@@ -1051,7 +1051,7 @@ function renderSectionTimer(){
  document.querySelector('#sectionTimerStatus').textContent=entry.finished?'Abgeschlossen':entry.paused?'Pausiert':document.hidden?'Pausiert':'Läuft';
  const startButton=document.querySelector('#toggleSectionTimer');
  startButton.textContent=entry.paused||entry.finished?'Fortsetzen':'Pause';
- startButton.classList.toggle('timer-start-reminder',entry.paused&&!entry.finished&&sectionTimerStarted===null)
+ startButton.classList.toggle('timer-start-reminder',sectionTimerStarted===null)
 }
 function selectSectionTimer(view){
  settleSectionTimer();

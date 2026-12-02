@@ -762,6 +762,14 @@
   <script src="listening.js?v=22"></script>
   <script src="verb-meanings.js?v=20"></script>
   <script src="dictionary-data.js?v=1"></script>
+  <script>
+    window.GERMAN_NOUNS=window.GERMAN_NOUNS.map(noun=>noun[1]==='Islam'?['der','Rotor','Rotoren']:noun);
+    delete window.GERMAN_NOUN_EXAMPLES.Islam;
+    window.GERMAN_NOUN_EXAMPLES.Rotor='Der Rotor dreht sich gleichmäßig.';
+    delete window.GERMAN_NOUN_MEANINGS.Islam;
+    window.GERMAN_NOUN_MEANINGS.Rotor='rotor';
+    window.GERMAN_ENGLISH_DICTIONARY=window.GERMAN_ENGLISH_DICTIONARY.filter(entry=>entry[0]!=='Islam');
+  </script>
   <script src="verbs.js?v=21"></script>
   <script src="corrections.js?v=17"></script>
   <script src="writing-prompts.js?v=2"></script>

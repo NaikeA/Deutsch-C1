@@ -314,3 +314,11 @@ footer a{color:var(--green)}.article-plural{display:block;min-height:16px;color:
 @keyframes timer-start-flash{0%,49%{background:#ffce32;color:#382500;border-color:#8a5300;box-shadow:0 0 0 3px #ffce3266}50%,100%{background:#0d6b4f;color:#fff;border-color:#0d6b4f;box-shadow:none}}
 .section-timer button.timer-start-reminder{color:#674000;font-weight:700;animation:timer-start-flash 1.2s steps(1,end) infinite}
 @media(prefers-reduced-motion:reduce){.section-timer button.timer-start-reminder{animation:timer-start-flash 2.4s steps(1,end) infinite}}
+
+
+/* Reflexive verb learning support */
+.reflexive-verb-details{display:flex;flex-wrap:wrap;align-items:center;gap:7px 12px;margin:9px 0 15px;padding:10px 12px;border:1px solid #dce9df;border-radius:10px;background:#f5faf6;color:#42564b;font-size:.78rem;line-height:1.5}
+.reflexive-verb-details>span:not(.reflexive-verb-badge){display:inline-block}
+.reflexive-verb-details b{color:#263d31}
+.reflexive-verb-badge{display:inline-flex;align-items:center;padding:4px 8px;border-radius:999px;background:#e1f1e5;color:#176044;font-size:.72rem;font-weight:700}
+@media(max-width:600px){.reflexive-verb-details{align-items:flex-start;flex-direction:column;gap:5px}}

@@ -606,6 +606,47 @@ async function speakPractice(text,button){
 }
 const verbs=window.GERMAN_VERBS;
 const verbMeanings=window.GERMAN_VERB_MEANINGS||{};
+
+const reflexiveVerbInfo={
+  fühlen:{type:'also',case:'Akkusativ'},
+  treffen:{type:'also',case:'Akkusativ'},
+  erinnern:{type:'also',case:'Akkusativ',prep:'an + Akkusativ'},
+  entschuldigen:{type:'also',case:'Akkusativ',prep:'für + Akkusativ'},
+  setzen:{type:'also',case:'Akkusativ'},
+  kümmern:{type:'fixed',case:'Akkusativ',prep:'um + Akkusativ'},
+  freuen:{type:'also',case:'Akkusativ',prep:'auf/über + Akkusativ'},
+  interessieren:{type:'also',case:'Akkusativ',prep:'für + Akkusativ'},
+  verletzen:{type:'also',case:'Akkusativ'},
+  verstecken:{type:'also',case:'Akkusativ'},
+  entscheiden:{type:'also',case:'Akkusativ',prep:'für/gegen + Akkusativ'},
+  bewegen:{type:'also',case:'Akkusativ'},
+  melden:{type:'also',case:'Akkusativ',prep:'bei + Dativ / für + Akkusativ'},
+  fürchten:{type:'also',case:'Akkusativ',prep:'vor + Dativ'},
+  nähern:{type:'fixed',case:'Akkusativ',prep:'das Ziel steht im Dativ'},
+  irren:{type:'fixed',case:'Akkusativ'},
+  verlieben:{type:'fixed',case:'Akkusativ',prep:'in + Akkusativ'},
+  wundern:{type:'fixed',case:'Akkusativ',prep:'über + Akkusativ'},
+  bekennen:{type:'also',case:'Akkusativ',prep:'zu + Dativ'},
+  beschäftigen:{type:'also',case:'Akkusativ',prep:'mit + Dativ'},
+  vorbereiten:{type:'also',case:'Akkusativ',prep:'auf + Akkusativ'},
+  beeilen:{type:'fixed',case:'Akkusativ'},
+  aufregen:{type:'also',case:'Akkusativ',prep:'über + Akkusativ'},
+  trauen:{type:'also',case:'Akkusativ',prep:'auch: jemandem trauen'},
+  befinden:{type:'fixed',case:'Akkusativ'},
+  vergnügen:{type:'fixed',case:'Akkusativ'},
+  verhalten:{type:'fixed',case:'Akkusativ'},
+  benehmen:{type:'fixed',case:'Akkusativ'},
+  vorstellen:{type:'also',case:'Akkusativ',prep:'als / in + Akkusativ (je nach Bedeutung)'}
+};
+const reflexivePronouns='mich · dich · sich · uns · euch · sich';
+function verbDisplayName(verb){return reflexiveVerbInfo[verb.v]?'sich '+verb.v:verb.v}
+function reflexiveVerbDetails(verb){
+  const info=reflexiveVerbInfo[verb.v];
+  if(!info)return '';
+  const kind=info.type==='fixed'?'fest reflexiv':'auch reflexiv verwendbar';
+  return '<div class="reflexive-verb-details"><span class="reflexive-verb-badge">Reflexiv · '+kind+'</span><span><b>Reflexivpronomen:</b> '+reflexivePronouns+'</span><span><b>Fall:</b> '+info.case+'</span>'+(info.prep?'<span><b>Typische Ergänzung:</b> '+info.prep+'</span>':'')+'</div>'
+}
+
 let verbPerson=0;const verbDate=document.querySelector('#verbDate');const verbCount=document.querySelector('#verbCount');const bookmarkVerbCount=document.querySelector('#bookmarkVerbCount');const bookmarkVerbCountPicker=document.querySelector('#bookmarkVerbCountPicker');const verbState=JSON.parse(localStorage.getItem(VERB_KEY)||'{}');verbDate.value=day;verbCount.value=localStorage.getItem(VERB_COUNT_KEY)||'2';bookmarkVerbCount.value=localStorage.getItem(VERB_BOOKMARK_COUNT_KEY)||'all';
 let verbBookmarks=new Set();
 try{verbBookmarks=new Set(JSON.parse(localStorage.getItem(VERB_BOOKMARKS_KEY)||'[]'))}catch(error){verbBookmarks=new Set()}
@@ -733,7 +774,7 @@ function renderVerbs(){
     const card=document.createElement('article');
     card.className='verb-card';
     const displayIndex=bookmarkedVerbReview&&bookmarkVerbCount.value!=='all'?bookmarkedVerbPage*(+bookmarkVerbCount.value||2)+i+1:i+1;
-    card.innerHTML=`<div class="practice-word-head"><h3>${displayIndex}. ${v.v}</h3><div class="practice-word-actions"><button class="bookmark-verb" type="button"></button><button class="pronounce-word" type="button" aria-label="${esc(v.v)} anhören" title="Aussprache anhören">🔊</button></div></div><span class="meaning">${verbMeanings[v.v]||'English meaning unavailable'}</span>${['Präsens','Präteritum','Perfekt'].map((t,j)=>`<div class="verb-form-block"><label class="verb-field"><span>${t}</span><input data-form="${j}" autocomplete="off" value="${values[j]||''}" placeholder="${j===2?'Hilfsverb + Partizip':'Verbform'}"><small class="verb-answer"></small></label><details class="form-example"><summary>Beispielsatz</summary><div class="form-example-content"><p>${esc(tenseExamples[j])}</p><button class="pronounce-example" data-example="${j}" type="button" aria-label="${t}-Beispiel anhören" title="Beispielsatz anhören">🔊</button></div></details></div>`).join('')}${v.exampleNote?`<p class="verb-example-note">${esc(v.exampleNote)}</p>`:''}<button class="check-verb">Antwort prüfen</button>`;
+    card.innerHTML=`<div class="practice-word-head"><h3>${displayIndex}. ${esc(verbDisplayName(v))}</h3><div class="practice-word-actions"><button class="bookmark-verb" type="button"></button><button class="pronounce-word" type="button" aria-label="${esc(v.v)} anhören" title="Aussprache anhören">🔊</button></div></div><span class="meaning">${verbMeanings[v.v]||'English meaning unavailable'}</span>${reflexiveVerbDetails(v)}${['Präsens','Präteritum','Perfekt'].map((t,j)=>`<div class="verb-form-block"><label class="verb-field"><span>${t}</span><input data-form="${j}" autocomplete="off" value="${values[j]||''}" placeholder="${j===2?'Hilfsverb + Partizip':'Verbform'}"><small class="verb-answer"></small></label><details class="form-example"><summary>Beispielsatz</summary><div class="form-example-content"><p>${esc(tenseExamples[j])}</p><button class="pronounce-example" data-example="${j}" type="button" aria-label="${t}-Beispiel anhören" title="Beispielsatz anhören">🔊</button></div></details></div>`).join('')}${v.exampleNote?`<p class="verb-example-note">${esc(v.exampleNote)}</p>`:''}<button class="check-verb">Antwort prüfen</button>`;
     const bookmarkButton=card.querySelector('.bookmark-verb');
     updateVerbBookmarkButton(bookmarkButton,v.v);
     bookmarkButton.addEventListener('click',()=>{
@@ -752,7 +793,7 @@ function renderVerbs(){
     card.querySelector('.pronounce-word').addEventListener('click',event=>{
       const exampleMode=verbPronunciationMode.value==='example';
       if(exampleMode)card.querySelectorAll('.form-example').forEach(example=>example.open=true);
-      speakPractice(exampleMode?tenseExamples.join(' '):v.v.replace(/\s*\([^)]*\)\s*$/,'').trim(),event.currentTarget)
+      speakPractice(exampleMode?tenseExamples.join(' '):verbDisplayName(v),event.currentTarget)
     });
     card.querySelector('.check-verb').addEventListener('click',()=>checkVerb(card,v));
     box.append(card)
@@ -1295,7 +1336,7 @@ document.querySelector('#printWriting').addEventListener('click',()=>{
 const verbPrintSelect=document.querySelector('#verbPrintSelect');
 [...verbs].sort((a,b)=>a.v.localeCompare(b.v,'de')).forEach(verb=>{
  const option=document.createElement('option');
- option.value=verb.v;option.textContent=verb.v;
+ option.value=verb.v;option.textContent=verbDisplayName(verb);
  verbPrintSelect.append(option)
 });
 function verbPrintDocument(verb){

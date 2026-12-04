@@ -636,7 +636,6 @@ const reflexiveVerbInfo={
   vergnügen:{type:'fixed',case:'Akkusativ'},
   verhalten:{type:'fixed',case:'Akkusativ'},
   benehmen:{type:'fixed',case:'Akkusativ'},
-  vorstellen:{type:'also',case:'Akkusativ',prep:'als / in + Akkusativ (je nach Bedeutung)'}
 };
 const reflexivePronouns='mich · dich · sich · uns · euch · sich';
 function verbDisplayName(verb){return reflexiveVerbInfo[verb.v]?'sich '+verb.v:verb.v}
@@ -774,7 +773,7 @@ function renderVerbs(){
     const card=document.createElement('article');
     card.className='verb-card';
     const displayIndex=bookmarkedVerbReview&&bookmarkVerbCount.value!=='all'?bookmarkedVerbPage*(+bookmarkVerbCount.value||2)+i+1:i+1;
-    card.innerHTML=`<div class="practice-word-head"><h3>${displayIndex}. ${esc(verbDisplayName(v))}</h3><div class="practice-word-actions"><button class="bookmark-verb" type="button"></button><button class="pronounce-word" type="button" aria-label="${esc(v.v)} anhören" title="Aussprache anhören">🔊</button></div></div><span class="meaning">${verbMeanings[v.v]||'English meaning unavailable'}</span>${reflexiveVerbDetails(v)}${['Präsens','Präteritum','Perfekt'].map((t,j)=>`<div class="verb-form-block"><label class="verb-field"><span>${t}</span><input data-form="${j}" autocomplete="off" value="${values[j]||''}" placeholder="${j===2?'Hilfsverb + Partizip':'Verbform'}"><small class="verb-answer"></small></label><details class="form-example"><summary>Beispielsatz</summary><div class="form-example-content"><p>${esc(tenseExamples[j])}</p><button class="pronounce-example" data-example="${j}" type="button" aria-label="${t}-Beispiel anhören" title="Beispielsatz anhören">🔊</button></div></details></div>`).join('')}${v.exampleNote?`<p class="verb-example-note">${esc(v.exampleNote)}</p>`:''}<button class="check-verb">Antwort prüfen</button>`;
+    card.innerHTML=`<div class="practice-word-head"><h3>${displayIndex}. ${esc(verbDisplayName(v))}</h3><div class="practice-word-actions"><button class="bookmark-verb" type="button"></button><button class="pronounce-word" type="button" aria-label="${esc(verbDisplayName(v))} anhören" title="Aussprache anhören">🔊</button></div></div><span class="meaning">${verbMeanings[v.v]||'English meaning unavailable'}</span>${reflexiveVerbDetails(v)}${['Präsens','Präteritum','Perfekt'].map((t,j)=>`<div class="verb-form-block"><label class="verb-field"><span>${t}</span><input data-form="${j}" autocomplete="off" value="${values[j]||''}" placeholder="${j===2?'Hilfsverb + Partizip':'Verbform'}"><small class="verb-answer"></small></label><details class="form-example"><summary>Beispielsatz</summary><div class="form-example-content"><p>${esc(tenseExamples[j])}</p><button class="pronounce-example" data-example="${j}" type="button" aria-label="${t}-Beispiel anhören" title="Beispielsatz anhören">🔊</button></div></details></div>`).join('')}${v.exampleNote?`<p class="verb-example-note">${esc(v.exampleNote)}</p>`:''}<button class="check-verb">Antwort prüfen</button>`;
     const bookmarkButton=card.querySelector('.bookmark-verb');
     updateVerbBookmarkButton(bookmarkButton,v.v);
     bookmarkButton.addEventListener('click',()=>{

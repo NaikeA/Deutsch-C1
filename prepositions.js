@@ -4,6 +4,7 @@ const section=document.querySelector('#praepositionen');
 if(!section)return;
 const STORAGE_KEY='deutsch-c1-prepositions-v2';
 const COUNT_KEY='deutsch-c1-preposition-count-v2';
+const HINT_MODE_KEY='deutsch-c1-preposition-hint-mode-v1';
 const categories={mixed:'Gemischt',acc:'Mit Akkusativ',dat:'Mit Dativ',gen:'Mit Genitiv',two:'Akkusativ oder Dativ',verbs:'Verben + Präpositionen',adjectives:'Adjektive + Präpositionen',nouns:'Substantive + Präpositionen'};
 const items=[];
 const categoryCounts={acc:0,dat:0,gen:0,two:0,verbs:0,adjectives:0,nouns:0};
@@ -553,6 +554,7 @@ for(const entry of contextualSets){
   }
   const explanation=entry.meaning+' Die feste Verbindung „'+entry.word+'“ steht mit '+caseName+'.';
   add(entry.category,withCue(prompt,answer),answer,explanation,acceptedAlternatives(answer));
+  items[items.length-1].hint={expression:entry.word,caseName,meaning:entry.meaning};
  }
 }
 window.PREPOSITION_CONTEXT_SET_COUNT=contextualSets.length;
@@ -564,6 +566,10 @@ const dateInput=section.querySelector('#prepositionDate');
 const cards=section.querySelector('#prepositionCards');
 const progress=section.querySelector('#prepositionProgress');
 const score=section.querySelector('#prepositionScore');
+const hintModeSelect=section.querySelector('#prepositionHintMode');
+let hintMode=localStorage.getItem(HINT_MODE_KEY)||'with';
+if(!['with','without'].includes(hintMode))hintMode='with';
+hintModeSelect.value=hintMode;
 let activeCategory='mixed';
 let state={};
 try{state=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}')||{}}catch(error){state={}}
@@ -594,7 +600,9 @@ function render(){
    const entry=saved[item.id]||{};
    const card=document.createElement('article');
    card.className='preposition-card';
-   card.innerHTML=`<p class="preposition-meta">${categories[item.category]} · AUFGABE ${index+1}</p><h3>${item.prompt}</h3><label><span class="sr-only">Fehlende Präposition oder Wortgruppe</span><input type="text" autocomplete="off" lang="de" spellcheck="true" placeholder="Präposition und Artikel" value="${String(entry.answer||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;')}"></label><p class="preposition-feedback" hidden></p><div class="preposition-rule" hidden><b>Grammatik:</b><span>${item.explanation}</span></div>`;
+   const hintMarkup=hintMode==='with'&&item.hint?`<div class="preposition-hint"><b>Lernhinweis · ${item.hint.expression} (+${item.hint.caseName})</b><span>${item.hint.meaning}</span></div>`:'';
+   const promptMarkup=hintMode==='without'?item.prompt.replace(/ · [^·)]+ · (Singular|Plural)\)\.$/, ').').replace('Vorgegebene Wörter:','Wörter:'):item.prompt;
+   card.innerHTML=`<p class="preposition-meta">${categories[item.category]} · AUFGABE ${index+1}</p><h3>${promptMarkup}</h3>${hintMarkup}<label><span class="sr-only">Fehlende Präposition oder Wortgruppe</span><input type="text" autocomplete="off" lang="de" spellcheck="true" placeholder="Präposition und Artikel" value="${String(entry.answer||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;')}"></label><p class="preposition-feedback" hidden></p><div class="preposition-rule" hidden><b>Grammatik:</b><span>${item.explanation}</span></div>`;
    const input=card.querySelector('input');
    input.addEventListener('input',()=>{saved[item.id]={answer:input.value,checked:false};save();card.classList.remove('correct','wrong');card.querySelector('.preposition-feedback').hidden=true;card.querySelector('.preposition-rule').hidden=true;updateProgress()});
    if(entry.checked){mark(card,item,entry.answer)}
@@ -619,6 +627,7 @@ categoryButtons.forEach(button=>button.addEventListener('click',()=>{
  render()
 }));
 countSelect.addEventListener('change',()=>{localStorage.setItem(COUNT_KEY,countSelect.value);render()});
+hintModeSelect.addEventListener('change',()=>{hintMode=hintModeSelect.value;localStorage.setItem(HINT_MODE_KEY,hintMode);render()});
 dateInput.addEventListener('change',render);
 section.querySelector('#checkPrepositions').addEventListener('click',()=>{
  const saved=entries(),list=currentExercises();let correct=0;

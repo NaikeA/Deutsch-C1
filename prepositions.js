@@ -4,9 +4,9 @@ const section=document.querySelector('#praepositionen');
 if(!section)return;
 const STORAGE_KEY='deutsch-c1-prepositions-v1';
 const COUNT_KEY='deutsch-c1-preposition-count-v1';
-const categories={mixed:'Gemischt',acc:'Mit Akkusativ',dat:'Mit Dativ',gen:'Mit Genitiv',two:'Akkusativ oder Dativ'};
+const categories={mixed:'Gemischt',acc:'Mit Akkusativ',dat:'Mit Dativ',gen:'Mit Genitiv',two:'Akkusativ oder Dativ',verbs:'Verben + Präpositionen',adjectives:'Adjektive + Präpositionen',nouns:'Substantive + Präpositionen'};
 const items=[];
-const categoryCounts={acc:0,dat:0,gen:0,two:0};
+const categoryCounts={acc:0,dat:0,gen:0,two:0,verbs:0,adjectives:0,nouns:0};
 const add=(category,prompt,answer,explanation,accepted=[])=>{
  const number=++categoryCounts[category];
  items.push({id:`prep-v2-${category}-${number}`,category,prompt,answer,accepted:[answer,...accepted],explanation})
@@ -435,6 +435,73 @@ twoConfigs.forEach(config=>config.pairs.forEach(pair=>{
  twoBase.push(acc,dat)
 }));
 twoBase.forEach(item=>add('two',item.prompt,item.answer,item.explanation,item.accepted));
+
+
+/* Feste Verbindungen aus den drei bereitgestellten PONS-Listen.
+   Jede Antwort enthält die Präposition und – wo sinnvoll – den gebeugten Artikel. */
+const fixed=(category,rows)=>rows.forEach(([prompt,answer,explanation,alternatives=[]])=>
+ add(category,prompt,answer,explanation,alternatives)
+);
+fixed('verbs',[
+ ['Wir fahren nur bei gutem Wetter. Unsere Reise hängt ___ ab. (das Wetter)','vom Wetter','„abhängen von“ + Dativ.'],
+ ['Bitte achte ___, dass alle Angaben korrekt sind. (die Angaben)','auf die Angaben','„achten auf“ + Akkusativ.'],
+ ['Ich fange heute ___ an. (die neue Aufgabe)','mit der neuen Aufgabe','„anfangen mit“ + Dativ.'],
+ ['Wir ärgern uns ___, weil der Zug schon wieder Verspätung hat. (die Verspätung)','über die Verspätung','„sich ärgern über“ + Akkusativ.'],
+ ['Ich bedanke mich ___ für die Unterstützung. (mein Kollege)','bei meinem Kollegen','„sich bedanken bei“ + Dativ; die Person, bei der man sich bedankt.'],
+ ['Sie bedankt sich ___ für das Geschenk. (das Geschenk)','für das Geschenk','„sich bedanken für“ + Akkusativ; der Grund oder die Sache.'],
+ ['Er bewirbt sich ___ um eine Stelle. (das Unternehmen)','bei dem Unternehmen','„sich bewerben bei“ + Dativ; das Unternehmen als Ansprechpartner.',['beim Unternehmen']],
+ ['Sie bewirbt sich ___ eine Stelle im Projektmanagement. (eine Stelle)','um eine Stelle','„sich bewerben um“ + Akkusativ; die angestrebte Stelle.'],
+ ['Ich erinnere mich gern ___ an unser erstes Projekt. (unser erstes Projekt)','an unser erstes Projekt','„sich erinnern an“ + Akkusativ.'],
+ ['Die Mitarbeiterin erkundigt sich ___ dem aktuellen Stand. (der aktuelle Stand)','nach dem aktuellen Stand','„sich erkundigen nach“ + Dativ.'],
+ ['Wir freuen uns ___ den bevorstehenden Urlaub. (der bevorstehende Urlaub)','auf den bevorstehenden Urlaub','„sich freuen auf“ + Akkusativ: etwas Zukünftiges.'],
+ ['Das Team freut sich ___ das positive Ergebnis. (das positive Ergebnis)','über das positive Ergebnis','„sich freuen über“ + Akkusativ: etwas bereits Vorhandenes oder Eingetretenes.'],
+ ['Ich kann mich noch nicht ___ die neue Software gewöhnen. (die neue Software)','an die neue Software','„sich gewöhnen an“ + Akkusativ.'],
+ ['Sie interessiert sich besonders ___ moderne Fertigungstechnologien. (moderne Fertigungstechnologien)','für moderne Fertigungstechnologien','„sich interessieren für“ + Akkusativ.'],
+ ['Alle Projektmitglieder nehmen ___ der Besprechung teil. (die Besprechung)','an der Besprechung','„teilnehmen an“ + Dativ.'],
+ ['Wir bereiten uns ___ die Präsentation vor. (die Präsentation)','auf die Präsentation','„sich vorbereiten auf“ + Akkusativ.'],
+ ['Viele Kunden warten ___ eine Rückmeldung. (eine Rückmeldung)','auf eine Rückmeldung','„warten auf“ + Akkusativ.'],
+ ['Der Ingenieur zweifelt ___ der Zuverlässigkeit der Messung. (die Zuverlässigkeit)','an der Zuverlässigkeit','„zweifeln an“ + Dativ.']
+]);
+fixed('adjectives',[
+ ['Die Kinder sind auf die Hilfe Erwachsener angewiesen. Sie sind ___ angewiesen. (die Hilfe)','auf die Hilfe','„angewiesen auf“ + Akkusativ.'],
+ ['Die Touristen sind ___ begeistert. (die unberührte Natur)','von der unberührten Natur','„begeistert von“ + Dativ.'],
+ ['Der Vater ist ___ behilflich. (der Reifenwechsel)','bei dem Reifenwechsel','„behilflich bei“ + Dativ.',['beim Reifenwechsel']],
+ ['Die Region ist ___ bekannt. (ihre Innovationskraft)','für ihre Innovationskraft','„bekannt für“ + Akkusativ.'],
+ ['Martha ist ___ beschäftigt. (die Vorbereitung)','mit der Vorbereitung','„beschäftigt mit“ + Dativ.'],
+ ['Ich bin ___ einverstanden. (der neue Vorschlag)','mit dem neuen Vorschlag','„einverstanden mit“ + Dativ.'],
+ ['Die Fans waren ___ enttäuscht. (das schlechte Spielergebnis)','von dem schlechten Spielergebnis','„enttäuscht von“ + Dativ.',['vom schlechten Spielergebnis']],
+ ['Bist du schon ___ fertig? (die Hausaufgaben)','mit den Hausaufgaben','„fertig mit“ + Dativ.'],
+ ['Die Lebensmittel sind ___ frei. (chemische Zusatzstoffe)','von chemischen Zusatzstoffen','„frei von“ + Dativ.'],
+ ['Ein guter Projektleiter sollte ___ freundlich sein. (alle Beteiligten)','zu allen Beteiligten','„freundlich zu“ + Dativ.'],
+ ['Ich bin ___ interessiert. (die neue Stelle)','an der neuen Stelle','„interessiert an“ + Dativ.'],
+ ['Der Kollege ist ___ misstrauisch. (die neuen Zahlen)','gegenüber den neuen Zahlen','„misstrauisch gegenüber“ + Dativ.'],
+ ['Das Unternehmen ist ___ verantwortlich. (die Umsetzung)','für die Umsetzung','„verantwortlich für“ + Akkusativ.'],
+ ['Wir sind ___ zufrieden. (die bisherige Zusammenarbeit)','mit der bisherigen Zusammenarbeit','„zufrieden mit“ + Dativ.'],
+ ['Frau Maier ist ___ zuständig. (der Kundenservice)','für den Kundenservice','„zuständig für“ + Akkusativ.'],
+ ['Der Ingenieur ist ___ stolz. (sein erfolgreiches Projekt)','auf sein erfolgreiches Projekt','„stolz auf“ + Akkusativ.'],
+ ['Die Abteilung ist ___ abhängig. (die Ergebnisse des Lieferanten)','von den Ergebnissen des Lieferanten','„abhängig von“ + Dativ.'],
+ ['Der Mitarbeiter ist ___ überzeugt. (die vorgeschlagene Lösung)','von der vorgeschlagenen Lösung','„überzeugt von“ + Dativ.']
+]);
+fixed('nouns',[
+ ['Die ___ vom Alkohol kann schwere Folgen haben. (der Alkohol)','Abhängigkeit vom Alkohol','„die Abhängigkeit von“ + Dativ.'],
+ ['Viele Menschen haben keine ___ Spinnen. (die Spinnen)','Angst vor Spinnen','„die Angst vor“ + Dativ.'],
+ ['Das ist eine gute ___ meine Frage. (meine Frage)','Antwort auf meine Frage','„die Antwort auf“ + Akkusativ.'],
+ ['Es gab viel ___ das neue Konzept. (das neue Konzept)','Ärger über das neue Konzept','„der Ärger über“ + Akkusativ.'],
+ ['Die ___ höhere Steuern hielt sich in Grenzen. (höhere Steuern)','Begeisterung für höhere Steuern','„die Begeisterung für“ + Akkusativ.'],
+ ['Die ___ mit der neuen Kollegin war sehr angenehm. (die neue Kollegin)','Bekanntschaft mit der neuen Kollegin','„die Bekanntschaft mit“ + Dativ.'],
+ ['Seine ___ auf den Kollegen war deutlich zu erkennen. (der Kollege)','Eifersucht auf den Kollegen','„die Eifersucht auf“ + Akkusativ.'],
+ ['Die ___ über den Ausbau ist noch nicht gefallen. (der Ausbau)','Entscheidung über den Ausbau','„die Entscheidung über“ + Akkusativ.'],
+ ['Ich habe eine schöne ___ an den letzten Urlaub. (der letzte Urlaub)','Erinnerung an den letzten Urlaub','„die Erinnerung an“ + Akkusativ.'],
+ ['Bei den hohen Kosten stellt sich die ___ dem Sinn des Projekts. (der Sinn)','Frage nach dem Sinn','„die Frage nach“ + Dativ.'],
+ ['Die ___ auf den nächsten Urlaub war groß. (der nächste Urlaub)','Freude auf den nächsten Urlaub','„die Freude auf“ + Akkusativ.'],
+ ['Wir haben großes ___ an dieser Technologie. (diese Technologie)','Interesse an dieser Technologie','„das Interesse an“ + Dativ.'],
+ ['Nach einem langen Arbeitstag habe ich oft ___ absolute Ruhe. (absolute Ruhe)','Lust auf absolute Ruhe','„die Lust auf“ + Akkusativ.'],
+ ['Die ___ zu aggressivem Verhalten kann problematisch sein. (aggressives Verhalten)','Neigung zu aggressivem Verhalten','„die Neigung zu“ + Dativ.'],
+ ['Viele Menschen haben die ___ auf eine schnelle Lösung noch nicht aufgegeben. (eine schnelle Lösung)','Hoffnung auf eine schnelle Lösung','„die Hoffnung auf“ + Akkusativ.'],
+ ['Aus ___ auf die Nachbarn verzichteten wir auf laute Musik. (die Nachbarn)','Rücksicht auf die Nachbarn','„die Rücksicht auf“ + Akkusativ.'],
+ ['Ein gutes Immunsystem bietet ___ einer Grippe. (eine Grippe)','Schutz vor einer Grippe','„der Schutz vor“ + Dativ.'],
+ ['Die ___ mit dem Ergebnis war groß. (das Ergebnis)','Zufriedenheit mit dem Ergebnis','„die Zufriedenheit mit“ + Dativ.']
+]);
 
 const categoryButtons=[...section.querySelectorAll('[data-preposition-category]')];
 const countSelect=section.querySelector('#prepositionCount');

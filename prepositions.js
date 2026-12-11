@@ -548,10 +548,10 @@ for(const entry of contextualSets){
    const suffix=adjectiveSuffix[entry.word];
    if(suffix&&answer.endsWith(suffix)){
     answer=answer.slice(0,-suffix.length).trim();
-    prompt=prompt.replace('___',\`\${suffix} ___\`);
+    prompt=prompt.replace('___',suffix+' ___');
    }
   }
-  const explanation=\`\${entry.meaning} Die feste Verbindung „\${entry.word}“ steht mit \${caseName}.\`;
+  const explanation=entry.meaning+' Die feste Verbindung „'+entry.word+'“ steht mit '+caseName+'.';
   add(entry.category,withCue(prompt,answer),answer,explanation,acceptedAlternatives(answer));
  }
 }

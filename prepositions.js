@@ -444,7 +444,7 @@ const fixed=(category,rows)=>rows.forEach(([prompt,answer,explanation,alternativ
 );
 fixed('verbs',[
  ['Unsere Reise hängt ___ ab. (das Wetter)','vom Wetter','„abhängen von“ + Dativ.'],
- ['Bitte achte ___ . (der neue Mantel)','auf die Angaben','„achten auf“ + Akkusativ.'],
+ ['Bitte achte ___ . (der neue Mantel)','auf den neuen Mantel','„achten auf“ + Akkusativ.'],
  ['Ich fange heute ___ an. (die neue Aufgabe)','mit der neuen Aufgabe','„anfangen mit“ + Dativ.'],
  ['Wir ärgern uns ___ . (der Regen)','über die Verspätung','„sich ärgern über“ + Akkusativ.'],
  ['Ich bedanke mich ___ für die Unterstützung. (mein Kollege)','bei meinem Kollegen','„sich bedanken bei“ + Dativ; die Person, bei der man sich bedankt.'],

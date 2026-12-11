@@ -24,7 +24,7 @@ const cueFromPhrase=phrase=>{
 const articleType=phrase=>{
  const first=String(phrase).trim().split(/\s+/)[0].toLocaleLowerCase('de-DE');
  if(['am','ans','beim','im','ins','vom','zum','zur'].includes(first))return 'bestimmter Artikel';
- const withoutPreposition=String(phrase).replace(/^(durch|für|gegen|ohne|um|aus|außer|bei|gegenüber|mit|nach|seit|von|zu|außerhalb|aufgrund|innerhalb|statt|trotz|während|wegen|an|auf|hinter|in|neben|über|unter|vor|zwischen)\\s+/i,'');
+ const withoutPreposition=String(phrase).replace(/^(durch|für|gegen|ohne|um|aus|außer|bei|gegenüber|mit|nach|seit|von|zu|außerhalb|aufgrund|innerhalb|statt|trotz|während|wegen|an|auf|hinter|in|neben|über|unter|vor|zwischen)\s+/i,'');
  const determiner=withoutPreposition.trim().split(/\s+/)[0].toLocaleLowerCase('de-DE');
  if(/^(der|die|das|den|dem|des)$/.test(determiner))return 'bestimmter Artikel';
  if(/^(ein|eine|einen|einem|einer|eines)$/.test(determiner))return 'unbestimmter Artikel';

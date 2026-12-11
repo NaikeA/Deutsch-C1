@@ -2,8 +2,8 @@
 'use strict';
 const section=document.querySelector('#praepositionen');
 if(!section)return;
-const STORAGE_KEY='deutsch-c1-prepositions-v1';
-const COUNT_KEY='deutsch-c1-preposition-count-v1';
+const STORAGE_KEY='deutsch-c1-prepositions-v2';
+const COUNT_KEY='deutsch-c1-preposition-count-v2';
 const categories={mixed:'Gemischt',acc:'Mit Akkusativ',dat:'Mit Dativ',gen:'Mit Genitiv',two:'Akkusativ oder Dativ',verbs:'Verben + Präpositionen',adjectives:'Adjektive + Präpositionen',nouns:'Substantive + Präpositionen'};
 const items=[];
 const categoryCounts={acc:0,dat:0,gen:0,two:0,verbs:0,adjectives:0,nouns:0};
@@ -502,6 +502,61 @@ fixed('nouns',[
  ['Ein gutes Immunsystem bietet ___ . (eine Grippe)','Schutz vor einer Grippe','„der Schutz vor“ + Dativ.'],
  ['Die ___ war groß. (das Ergebnis)','Zufriedenheit mit dem Ergebnis','„die Zufriedenheit mit“ + Dativ.']
 ]);
+
+
+/* Replace the small initial samples with the complete, contextual PONS sets.
+   Four independently answerable contexts are provided for every listed connection. */
+const contextualSets=[
+ ...(window.PREPOSITION_CONTEXT_VERBS||[]),
+ ...(window.PREPOSITION_CONTEXT_ADJECTIVES||[]),
+ ...(window.PREPOSITION_CONTEXT_NOUNS||[])
+];
+const contextualCategories=new Set(['verbs','adjectives','nouns']);
+for(let i=items.length-1;i>=0;i--){
+ if(contextualCategories.has(items[i].category))items.splice(i,1)
+}
+for(const category of contextualCategories)categoryCounts[category]=0;
+const adjectiveSuffix={
+ 'abhängig von':'abhängig','angenehm für':'angenehm','angesehen bei':'hoch angesehen',
+ 'angewiesen auf':'angewiesen','ärgerlich auf':'ärgerlich','ärgerlich über':'ärgerlich',
+ 'befreundet mit':'befreundet','begeistert von':'begeistert','behilflich bei':'behilflich',
+ 'bekannt für':'bekannt','bekannt mit':'bekannt','beliebt bei':'beliebt','bereit zu':'bereit',
+ 'berühmt für':'berühmt','beschäftigt mit':'beschäftigt','besorgt über':'besorgt','besorgt um':'besorgt',
+ 'beteiligt an':'beteiligt','beunruhigt über':'beunruhigt','böse auf':'böse','dankbar für':'dankbar',
+ 'eifersüchtig auf':'eifersüchtig','einverstanden mit':'einverstanden','entsetzt über':'entsetzt',
+ 'enttäuscht von':'enttäuscht','erfreut über':'erfreut','erstaunt über':'erstaunt','fertig mit':'fertig',
+ 'frei von':'frei','freundlich zu':'freundlich','froh über':'froh','geeignet für':'geeignet',
+ 'gespannt auf':'gespannt','gewöhnt an':'gewöhnt','glücklich über':'glücklich','gut in':'gut','gut zu':'gut',
+ 'interessiert an':'interessiert','höflich zu':'höflich','leicht für':'leicht','lieb zu':'lieb',
+ 'misstrauisch gegenüber':'misstrauisch','müde von':'müde','neidisch auf':'neidisch','nett zu':'nett',
+ 'neugierig auf':'neugierig','reich an':'reich','schädlich für':'schädlich','schuld an':'schuld',
+ 'schwierig für':'schwierig','sicher vor':'sicher','stolz auf':'stolz','traurig über':'traurig',
+ 'typisch für':'typisch','überzeugt von':'überzeugt','unabhängig von':'unabhängig',
+ 'unangenehm für':'unangenehm','unbeliebt bei':'unbeliebt','unerfahren in':'unerfahren',
+ 'unfreundlich zu':'unfreundlich','ungeeignet für':'ungeeignet','unglücklich über':'unglücklich',
+ 'unzufrieden mit':'unzufrieden','verantwortlich für':'verantwortlich','verärgert über':'verärgert',
+ 'verheiratet mit':'verheiratet','verliebt in':'verliebt','verlobt mit':'verlobt','verrückt nach':'verrückt',
+ 'verwandt mit':'verwandt','wichtig für':'wichtig','wütend auf':'wütend','wütend über':'wütend',
+ 'zufrieden mit':'zufrieden','zuständig für':'zuständig'
+};
+for(const entry of contextualSets){
+ const caseName=entry.kase.startsWith('Akkusativ')?'Akkusativ':entry.kase.startsWith('Dativ')?'Dativ':'Genitiv';
+ for(const [rawPrompt,rawAnswer] of entry.questions){
+  let prompt=rawPrompt;
+  let answer=rawAnswer;
+  if(entry.category==='adjectives'){
+   const suffix=adjectiveSuffix[entry.word];
+   if(suffix&&answer.endsWith(suffix)){
+    answer=answer.slice(0,-suffix.length).trim();
+    prompt=prompt.replace('___',\`\${suffix} ___\`);
+   }
+  }
+  const explanation=\`\${entry.meaning} Die feste Verbindung „\${entry.word}“ steht mit \${caseName}.\`;
+  add(entry.category,withCue(prompt,answer),answer,explanation,acceptedAlternatives(answer));
+ }
+}
+window.PREPOSITION_CONTEXT_SET_COUNT=contextualSets.length;
+window.PREPOSITION_CONTEXT_QUESTION_COUNT=contextualSets.reduce((sum,entry)=>sum+entry.questions.length,0);
 
 const categoryButtons=[...section.querySelectorAll('[data-preposition-category]')];
 const countSelect=section.querySelector('#prepositionCount');

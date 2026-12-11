@@ -22,3 +22,6 @@
 .preposition-check{border:0;border-radius:10px;background:#087b5d;color:#fff;padding:.72rem 1rem;font-weight:750;cursor:pointer}
 @media(max-width:900px){.preposition-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.preposition-head{flex-direction:column}}
 @media(max-width:620px){.preposition-cards{grid-template-columns:1fr}.preposition-head-controls{width:100%}.preposition-progress,.preposition-actions{align-items:flex-start;flex-direction:column}}
+.preposition-hint{background:#edf5fb;border:1px solid #d5e5f0;border-left:4px solid #547f9d;border-radius:10px;padding:.7rem;display:grid;gap:.3rem;font-size:.88rem;line-height:1.4}
+.preposition-hint b{color:#315d79;font-size:.78rem;letter-spacing:.025em}
+.preposition-hint span{color:#263d4c}

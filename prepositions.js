@@ -15,7 +15,7 @@ const add=(category,prompt,answer,explanation,accepted=[])=>{
 const sentence=(stem,context)=>stem.replace(/[.!?]$/,'')+(context||'')+'.';
 const cueFromPhrase=phrase=>{
  let value=String(phrase).trim();
- value=value.replace(/^(durch|für|gegen|ohne|um|aus|außer|bei|mit|nach|seit|von|zu|außerhalb|aufgrund|innerhalb|statt|trotz|während|wegen|an|auf|hinter|in|neben|über|unter|vor|zwischen)\s+/i,'');
+ value=value.replace(/^(durch|für|gegen|ohne|um|aus|außer|bei|gegenüber|mit|nach|seit|von|zu|außerhalb|aufgrund|innerhalb|statt|trotz|während|wegen|an|auf|hinter|in|neben|über|unter|vor|zwischen)\s+/i,'');
  value=value.replace(/^(am|ans|beim|im|ins|vom|zum|zur)\s+/i,'');
  value=value.replace(/^(der|die|das|den|dem|des|ein|eine|einen|einem|einer|eines|dieser|diese|dieses|diesen|diesem|meine?|meinen|meinem|meiner|meines|deine?|deinen|deinem|deiner|deines|seine?|seinen|seinem|seiner|seines|ihre?|ihren|ihrem|ihrer|ihres|unsere?|unseren|unserem|unserer|unseres|eure?|euren|eurem|eurer|eures|alle|allen|aller|jede?|jeden|jedem|jeder|jedes|keine?|keinen|keinem|keiner|keines)\s+/i,'');
  value=value.replace(/\s+gegenüber$/i,'');
@@ -50,7 +50,7 @@ const weakMasculineHeads=new Set(['kollegen','kunden','praktikanten','experten',
 const grammaticalNumber=phrase=>{
  let value=String(phrase).trim();
  let preposition='';
- const leading=value.match(/^(durch|für|gegen|ohne|um|aus|außer|bei|mit|nach|seit|von|zu|außerhalb|aufgrund|innerhalb|statt|trotz|während|wegen|an|auf|hinter|in|neben|über|unter|vor|zwischen)\s+/i);
+ const leading=value.match(/^(durch|für|gegen|ohne|um|aus|außer|bei|gegenüber|mit|nach|seit|von|zu|außerhalb|aufgrund|innerhalb|statt|trotz|während|wegen|an|auf|hinter|in|neben|über|unter|vor|zwischen)\s+/i);
  if(leading){
   preposition=leading[1].toLocaleLowerCase('de-DE');
   value=value.slice(leading[0].length);

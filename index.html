@@ -177,8 +177,15 @@
             <button type="button" data-pron-lang="en" aria-pressed="false">English</button>
           </div>
         </div>
-        <div id="pronPairs" class="pron-pairs" aria-label="Minimalpaar-Übungen"></div>
-        <p id="pronPairStatus" class="pron-pair-status" role="status" aria-live="polite">Wähle die Wiedergabe für Wort 1 oder Wort 2 und sprich beide anschließend selbst aus.</p>
+        <div class="pron-daily-toolbar">
+          <label for="pronDate">Kalender · Übungstag
+            <input id="pronDate" type="date">
+          </label>
+          <button type="button" class="pron-today-button" id="pronToday">Heute</button>
+        </div>
+        <p id="pronPairProgress" class="pron-pair-progress" role="status" aria-live="polite">0 von 5 Paaren geübt</p>
+        <div id="pronPairs" class="pron-pairs" aria-label="Die fünf Minimalpaare des ausgewählten Tages"></div>
+        <p id="pronPairStatus" class="pron-pair-status">Höre beide Wörter an und markiere das Paar anschließend als geübt.</p>
       </article>
     </section>
 

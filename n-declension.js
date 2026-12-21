@@ -106,7 +106,7 @@ nouns.forEach(noun=>{
   explanation:'Fehlerart: Nomenendung. „Mit“ verlangt hier den Dativ. Das Nomen muss „'+dat+'“ heißen; der Artikel „dem“ ist bereits richtig.'
  });
  add(4,{id:'correction-article-'+noun.id,nounId:noun.id,case:'dat',focus:'article',errorType:'article',
-  prompt:'Fehler finden – nur der Artikel ist falsch. Gemeint ist eine Person: „Ich bespreche den Ablauf mit den '+adj+'en '+dat+'.“ Schreibe die korrigierte Wortgruppe.',
+  prompt:'Fehler finden – nur der Artikel ist falsch. Gemeint ist ein einzelnes Nomen im Singular: „Ich bespreche den Ablauf mit den '+adj+'en '+dat+'.“ Schreibe die korrigierte Wortgruppe.',
   answer:'dem '+adj+'en '+dat,
   explanation:'Fehlerart: Artikelendung. Es ist eine Person im Dativ Singular, deshalb heißt es „dem“. Die Adjektivendung -en und die Nomenform „'+dat+'“ sind richtig.'
  });
@@ -230,7 +230,7 @@ function recordAttempt(question,answer,correct){
   const existing=state.mistakes[key]||{count:0,nounId:null,case:question.case,focus:question.focus};
   existing.count++;existing.lastDate=today();existing.answer=answer;existing.expected=question.answer;existing.resolved=false;state.mistakes[key]=existing
  }
- errorButton.disabled=!Object.values(state.mistakes).some(item=>item.count>0&&!item.resolved);
+ errorButton.disabled=!targetedMode&&!Object.values(state.mistakes).some(item=>item.count>0&&!item.resolved);
  save()
 }
 function answerIsCorrect(question,value){return question.accepted.some(answer=>normalize(answer)===normalize(value))}

@@ -48,8 +48,8 @@ const falseNouns=[
 nouns.forEach(noun=>CASES.forEach(key=>{
  const answer=caseForm(noun,key);
  add(2,{id:'decline-'+noun.id+'-'+key,nounId:noun.id,case:key,focus:'declension',errorType:'declension',
-  prompt:'Wie lautet „'+noun.nominative+'“ im '+CASE_LABELS[key]+' Singular? Schreibe den vollständigen Ausdruck mit Artikel.',
-  answer,explanation:CASE_LABELS[key]+' Singular: „'+answer+'“. '+(noun.pattern==='special'?'Achte auf die besondere Genitivform mit -ns.':'Das Nomen erhält in den obliquen Fällen -n oder -en.')+' '+explanations.declension
+  prompt:'Wähle die korrekte Form von „'+noun.nominative+'“ im '+CASE_LABELS[key]+' Singular.',
+  answer,inputType:'select',options:[noun.nominative,noun.accusative,noun.dative,noun.genitive],explanation:CASE_LABELS[key]+' Singular: „'+answer+'“. '+(noun.pattern==='special'?'Achte auf die besondere Genitivform mit -ns.':'Das Nomen erhält in den obliquen Fällen -n oder -en.')+' '+explanations.declension
  });
 }));
 const adjectiveByNoun={
@@ -77,7 +77,7 @@ const frames={
  mensch:{nom:'___ braucht Anerkennung und soziale Kontakte.',acc:'Die Entscheidung kann ___ betreffen.',dat:'Mit ___ sollte man respektvoll umgehen.',gen:'Die Würde ___ muss geschützt werden.'},
  nachbar:{nom:'___ kümmert sich während der Reise um die Pflanzen.',acc:'Wir haben ___ zum gemeinsamen Abendessen eingeladen.',dat:'Ich leihe ___ gelegentlich Werkzeug.',gen:'Das Fahrrad ___ steht vor dem Haus.'},
  herr:{nom:'___ wartet bereits im Besprechungsraum.',acc:'Die Empfangsmitarbeiterin bat ___ kurz zu warten.',dat:'Ich sprach mit ___ Müller über den Termin.',gen:'Die Unterschrift ___ fehlte noch.'},
- name:{nom:'___ steht bereits auf dem Dokument.',acc:'Bitte nennen Sie ___ vollständig.',dat:'Neben ___ muss auch die Anschrift angegeben werden.',gen:'Die Schreibweise ___ wurde überprüft.'},
+ name:{nom:'___ steht bereits auf dem Dokument.',acc:'Bitte geben Sie ___ an.',dat:'Neben ___ muss auch die Anschrift angegeben werden.',gen:'Die Schreibweise ___ wurde überprüft.'},
  zeuge:{nom:'___ schilderte den Vorfall sehr genau.',acc:'Das Gericht vernahm ___ am Vormittag.',dat:'Die Anwältin stellte ___ weitere Fragen.',gen:'Die Aussage ___ stimmte mit den Aufnahmen überein.'},
  prinz:{nom:'___ nahm an der offiziellen Feier teil.',acc:'Die Journalistin interviewte ___ nach der Zeremonie.',dat:'Die Gäste gratulierten ___ zu seinem Geburtstag.',gen:'Die Entscheidung ___ überraschte den Hof.'},
  held:{nom:'___ rettete die Kinder aus dem brennenden Haus.',acc:'Die Kinder bewundern ___ der Geschichte.',dat:'Im Roman begegnet die Hauptfigur ___.',gen:'Die Geschichte ___ wurde über Generationen erzählt.'},
@@ -249,7 +249,11 @@ function renderQuestion(question,index){
  const card=document.createElement('article');
  card.className='n-declension-question';card.dataset.questionId=question.id;
  const answerField=question.inputType==='select'
-  ?'<select aria-label="Antwort auswählen"><option value="">Bitte auswählen …</option><option value="ja">Ja</option><option value="nein">Nein</option></select>'
+  ?'<select aria-label="Antwort auswählen"><option value="">Bitte auswählen …</option>'+(question.options||[{value:'ja',label:'Ja'},{value:'nein',label:'Nein'}]).map(option=>{
+    const value=typeof option==='string'?option:option.value;
+    const label=typeof option==='string'?option:option.label;
+    return '<option value="'+escapeHtml(value)+'">'+escapeHtml(label)+'</option>'
+   }).join('')+'</select>'
   :'<input type="text" autocomplete="off" lang="de" spellcheck="true" placeholder="'+(question.level===4?'Korrigierte Wortgruppe':'Antwort eingeben')+'">';
  const prompt=escapeHtml(question.prompt).replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');
  card.innerHTML='<p class="n-declension-meta">LEVEL '+question.level+' · '+escapeHtml(levelNames[question.level])+' · AUFGABE '+(index+1)+'</p>'+

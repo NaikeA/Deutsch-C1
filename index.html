@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="vocabulary.css?v=1">
   <link rel="stylesheet" href="cases.css?v=2">
   <link rel="stylesheet" href="declension.css?v=1">
+  <link rel="stylesheet" href="n-declension.css?v=1">
   <link rel="stylesheet" href="prepositions.css?v=2">
   <link rel="stylesheet" href="pronunciation.css?v=1">
 </head>
@@ -41,6 +42,7 @@
       <button class="main-tab" data-view="cases">Akkusativ &amp; Dativ</button>
       <button class="main-tab" data-view="prepositions">Präpositionen</button>
       <button class="main-tab" data-view="declension">Deklination</button>
+      <button class="main-tab" data-view="n-declension">N-Deklination</button>
       <button class="main-tab" data-view="correction">Satzkorrektur</button>
       <button class="main-tab" data-view="lab-endings">Endungen</button>
       <button class="main-tab" data-view="lab-spelling">Rechtschreibung</button>
@@ -92,6 +94,7 @@
         <label for="defaultVerbCount"><span>Verben</span><small>Neue Verben und Wiederholung der Vorwoche</small><select id="defaultVerbCount"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label>
         <label for="defaultCaseCount"><span>Akkusativ &amp; Dativ</span><small>Aufgaben pro gewählter Kategorie</small><select id="defaultCaseCount"><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5" selected>5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label>
         <label for="defaultDeclensionCount"><span>Deklination</span><small>Aufgaben pro gewählter Übungsart</small><select id="defaultDeclensionCount"><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5" selected>5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label>
+        <label for="defaultNDeclensionCount"><span>N-Deklination</span><small>Aufgaben pro Übungsrunde</small><select id="defaultNDeclensionCount"><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5" selected>5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label>
         <label for="defaultPrepositionCount"><span>Präpositionen</span><small>Lückensätze pro gewählter Übungsart</small><select id="defaultPrepositionCount"><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5" selected>5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label>
       </div>
       <p id="dailyDefaultsStatus" class="daily-defaults-status" aria-live="polite">Deine Auswahl gilt auf dieser Website und in der Android-App.</p>
@@ -103,6 +106,7 @@
         <button type="button" class="summary-card" data-go-view="articles"><strong>700</strong><span>Substantive</span><small>10 pro Tag · Artikel und Plural</small></button>
         <button type="button" class="summary-card" data-go-view="cases"><strong>381</strong><span>Akkusativ &amp; Dativ</span><small>2–10 pro Tag · 7 Übungsarten</small></button>
         <button type="button" class="summary-card" data-go-view="declension"><strong>1.176</strong><span>Deklination</span><small>2–10 pro Tag · 4 Übungsarten</small></button>
+        <button type="button" class="summary-card" data-go-view="n-declension"><strong>25</strong><span>N-Deklination</span><small>Schwache maskuline Nomen · 5 Übungsstufen</small></button>
         <button type="button" class="summary-card" data-go-view="prepositions"><strong>275</strong><span>Präpositionen</span><small>275 unterschiedliche Übungen · 2–10 pro Tag</small></button>
         <button type="button" class="summary-card" data-go-view="verbs"><strong>350</strong><span>Alltagsverben</span><small>Standard: 2 neue + 2 aus der Vorwoche</small></button>
         <button type="button" class="summary-card" data-go-view="verbs"><strong>6.300</strong><span>Verbformen</span><small>Präsens, Präteritum und Perfekt</small></button>
@@ -420,6 +424,34 @@
       <div class="declension-progress"><span>Form in die Lücke schreiben</span><span id="declensionProgress">0 von 5 beantwortet</span></div>
       <div id="declensionCards" class="declension-cards"></div>
       <div class="declension-actions"><span id="declensionScore">Noch nicht geprüft</span><div><button id="clearDeclension" class="text-btn" type="button">Antworten leeren</button><button id="checkDeclension" class="declension-check" type="button">Alle prüfen</button></div></div>
+    </section>
+
+
+    <section hidden class="n-declension-studio" id="n-declension">
+      <div class="n-declension-head">
+        <div><p class="kicker">B2–C1 · SCHWACHE MASKULINE NOMEN</p><h2>N-Deklination – sicher in allen vier Fällen</h2><p>Lerne die Formen nicht isoliert: erkenne die Nomen, bilde die Nominalgruppen und wende sie in natürlichen Sätzen an.</p></div>
+        <div class="n-declension-controls"><label for="nDeclensionCount">Aufgaben pro Runde<select id="nDeclensionCount"><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5" selected>5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label></div>
+      </div>
+      <div class="n-learning-grid">
+        <article class="n-learning-card"><p class="kicker">GRAMMATIK · DE</p><h3>Was bedeutet N-Deklination?</h3><p>Bei der N-Deklination verändern bestimmte maskuline Nomen ihre Form: Außer im Nominativ Singular erhalten sie im Akkusativ, Dativ und meistens auch im Genitiv Singular die Endung <strong>-n</strong> oder <strong>-en</strong>.</p><p class="n-english-note"><strong>English:</strong> Certain masculine nouns add <em>-n</em> or <em>-en</em> in the singular oblique cases. The nominative singular normally stays unchanged.</p><div class="n-rule-example"><span>Nominativ</span><strong>der Kollege</strong><span>Akkusativ</span><strong>den Kollegen</strong><span>Dativ</span><strong>dem Kollegen</strong><span>Genitiv</span><strong>des Kollegen</strong></div></article>
+        <article class="n-learning-card"><p class="kicker">ERKENNEN</p><h3>Häufige Endungen</h3><ul><li><strong>-e:</strong> der Kollege, der Kunde, der Junge, der Zeuge</li><li><strong>-ent:</strong> der Student, der Patient, der Assistent, der Präsident</li><li><strong>-ant:</strong> der Praktikant, der Kandidat, der Lieferant</li><li><strong>-ist:</strong> der Journalist, der Polizist, der Tourist</li></ul><p class="n-english-note"><strong>English:</strong> These endings are useful clues, not absolute rules. Not every masculine noun ending in <em>-e</em> follows N-Deklination.</p></article>
+        <article class="n-learning-card"><p class="kicker">ARTIKEL &amp; ADJEKTIV</p><h3>Nicht nur das Nomen verändert sich</h3><p>Auch Artikel und Possessivartikel richten sich nach dem Kasus. Das Adjektiv erhält die passende Endung.</p><div class="n-rule-example n-rule-example-wide"><span>Nominativ</span><strong>der erfahrene Kollege</strong><span>Akkusativ</span><strong>den erfahrenen Kollegen</strong><span>Dativ</span><strong>mit dem erfahrenen Kollegen</strong><span>Genitiv</span><strong>des erfahrenen Kollegen</strong></div><p class="n-english-note"><strong>English:</strong> The determiner and adjective also change. After <em>der / den / dem / des</em>, the adjective in these examples takes <em>-e</em> in the nominative and <em>-en</em> in the other cases.</p></article>
+        <article class="n-learning-card"><p class="kicker">WICHTIGE SONDERFORMEN</p><h3>Genitiv mit -ns</h3><p>Einige häufige Nomen haben eine besondere Genitivform:</p><ul><li>der Name → <strong>des Namens</strong></li><li>der Gedanke → <strong>des Gedankens</strong></li><li>der Glaube → <strong>des Glaubens</strong></li><li>der Wille → <strong>des Willens</strong></li></ul><p class="n-english-note"><strong>English:</strong> Learn these genitive singular forms separately. Do not form them by simply adding <em>-n</em>.</p></article>
+      </div>
+      <div class="n-exercise-panel">
+        <div class="n-exercise-panel-head"><div><p class="kicker">INTERAKTIVES TRAINING</p><h3 id="nDeclensionLevelTitle">Level 1 · Erkennen</h3><p id="nDeclensionLevelDescription">Erkenne, welche maskulinen Nomen zur N-Deklination gehören.</p></div><div class="n-level-stats"><strong id="nDeclensionOverall">0 / 0</strong><span>richtig / versucht</span><strong id="nDeclensionAccuracy">0%</strong><span>Trefferquote</span></div></div>
+        <div class="n-level-tabs" role="tablist" aria-label="N-Deklination Übungsstufen"><button type="button" class="n-level-tab active" data-n-declension-level="1" aria-pressed="true"><span>1</span>Erkennen</button><button type="button" class="n-level-tab" data-n-declension-level="2" aria-pressed="false"><span>2</span>Deklination</button><button type="button" class="n-level-tab" data-n-declension-level="3" aria-pressed="false"><span>3</span>Lückensätze</button><button type="button" class="n-level-tab" data-n-declension-level="4" aria-pressed="false"><span>4</span>Satzkorrektur</button><button type="button" class="n-level-tab" data-n-declension-level="5" aria-pressed="false"><span>5</span>C1-Anwendung</button></div>
+        <div class="n-round-toolbar"><span id="nDeclensionProgress">0 von 5 geprüft</span><button type="button" class="n-retry-errors" id="nDeclensionRetryErrors">Meine Fehler gezielt wiederholen</button></div>
+        <div id="nDeclensionCards" class="n-declension-cards"></div>
+        <div class="n-declension-actions"><span id="nDeclensionScore">Noch nicht geprüft</span><span id="nDeclensionLive" class="n-sr-live" aria-live="polite"></span><div><button type="button" class="text-btn" id="nDeclensionClear">Diese Runde leeren</button><button type="button" class="n-declension-check" id="nDeclensionCheck">Antworten prüfen</button></div></div>
+      </div>
+      <div class="n-progress-dashboard">
+        <article class="n-progress-card"><p class="kicker">KASUSGENAUIGKEIT</p><h3>Treffer je Fall</h3><div id="nDeclensionCaseStats"></div></article>
+        <article class="n-progress-card"><p class="kicker">HÄUFIGE FEHLER</p><h3>Verwechselte Nomen</h3><ul id="nDeclensionConfused"><li>Noch keine Fehler erfasst.</li></ul></article>
+        <article class="n-progress-card"><p class="kicker">WIEDERHOLUNG</p><h3>Wiederkehrende Fehler</h3><ul id="nDeclensionRepeated"><li>Noch keine wiederholten Fehler.</li></ul><div id="nDeclensionErrorTypes" class="n-error-type-stats"></div></article>
+      </div>
+      <section class="n-mastery-section"><div><p class="kicker">LANGFRISTIGER FORTSCHRITT</p><h3>Meisterschaft je Nomen</h3><p>Ein Nomen gilt als gemeistert, wenn du es mehrfach richtig und mit stabiler Trefferquote verwendet hast.</p></div><div id="nDeclensionMastery" class="n-mastery-grid"></div></section>
+      <section class="n-reference-section"><div><p class="kicker">WORTSCHATZ &amp; NACHSCHLAGEWERK</p><h3>Alle Nomen mit vier Fällen</h3><p>Öffne ein Nomen, um die vollständige Tabelle, zwei Beispielsätze und die englische Übersetzung zu sehen. Die Nomenform ist hervorgehoben; die Endung steht jeweils darunter.</p></div><div id="nDeclensionReference" class="n-reference-list"></div></section>
     </section>
 
     <section hidden class="correction-gym" id="satzkorrektur">
@@ -821,6 +853,8 @@
   <script src="cases.js?v=8"></script>
   <script src="speech-controls.js?v=1"></script>\n  <script src="backup.js?v=2"></script>
   <script src="declension.js?v=5"></script>
+  <script src="n-declension-data.js?v=1"></script>
+  <script src="n-declension.js?v=1"></script>
   <script src="prepositions-context-verbs.js?v=3"></script>
   <script src="prepositions-context-adjectives.js?v=4"></script>
   <script src="prepositions-context-nouns.js?v=3"></script>

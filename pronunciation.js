@@ -60,7 +60,7 @@ function speak(word,button){
   return;
  }
  window.speechSynthesis.cancel();
- const utterance=new SpeechSynthesisUtterance(word);
+ const utterance=new window.SpeechSynthesisUtterance(word);
  utterance.lang=locale();
  utterance.rate=0.88;
  const matching=voices.filter(voice=>(voice.lang||'').toLowerCase().startsWith(lang));

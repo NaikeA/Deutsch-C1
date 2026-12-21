@@ -25,3 +25,22 @@
 }
 
 .pron-pair-count{display:inline-block;margin-left:.35rem;color:var(--green);font-size:.77rem;font-weight:750}
+
+.pron-daily-toolbar{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;padding:.8rem;border:1px solid var(--line);border-radius:11px;background:#fafcf9}
+.pron-daily-toolbar label{display:grid;gap:5px;color:var(--muted);font-size:.75rem;font-weight:700}
+.pron-daily-toolbar input{min-height:39px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:inherit}
+.pron-today-button{min-height:39px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:#e8f3eb;color:var(--green);font:700 .8rem 'DM Sans',sans-serif;cursor:pointer}
+.pron-pair-progress{margin:0;color:var(--green);font-size:.82rem;font-weight:800}
+.pron-pair.practised{background:#f0f8f2;border:1px solid #d5e9db}
+.pron-pair.practised>strong{color:#315d45}
+.pron-pair .pron-done-button{min-width:auto;padding:7px 9px;background:#edf0ed;color:#51645a}
+.pron-pair .pron-done-button[aria-pressed="true"]{background:#dff1e4;color:#08734f}
+.pron-pair .pron-done-button:hover,.pron-pair .pron-done-button:focus-visible{background:var(--green);color:#fff}
+@media(max-width:600px){
+ .pron-daily-toolbar{align-items:flex-start}
+ .pron-daily-toolbar label{flex:1}
+ .pron-daily-toolbar input{width:100%;box-sizing:border-box}
+ .pron-pair{align-items:flex-start}
+ .pron-pair-buttons{flex-wrap:wrap;justify-content:flex-end}
+ .pron-pair .pron-done-button{font-size:.68rem}
+}

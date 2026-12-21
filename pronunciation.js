@@ -18,7 +18,7 @@ const pairs={
  ['Hase','Nase'],['Maus','Haus'],['Buch','Tuch'],['Korn','Horn'],['Kamm','Damm'],
  ['Kern','Gern'],['Kleid','Leid'],['Miete','Niete'],['Wand','Land'],['Wein','Bein'],
  ['Wahl','Mahl'],['Reise','Leise'],['Lippe','Rippe'],['Kuh','Schuh'],['Wissen','Wischen'],
- ['Bahn','Zahn'],['Zahl','Schal']
+ ['Bahn','Zahn'],['Zahl','Schal'],['Säle','Seele'],['Stühle','Stiele'],['Bühne','Biene'],['Kühl','Kiel'],['Füße','Süße'],['Reisen','Reißen'],['Dose','Rose'],['Seil','Keil'],['Reim','Leim'],['Sinn','Sohn'],['Fisch','Tisch']
  ],
  en:[
  ['ship','sheep'],['bit','beat'],['sit','seat'],['live','leave'],['fill','feel'],
@@ -43,7 +43,7 @@ const pairs={
  ['cold','gold'],['tall','call'],['lake','rake'],['load','road'],['rice','lice'],
  ['worse','verse'],['veil','wail'],['few','view'],['peace','peas'],['loose','lose'],
  ['bus','buzz'],['thin','sin'],['thick','sick'],['three','free'],['bath','bass'],
- ['math','mass'],['both','boats'],['teeth','tease'],['clue','glue'],['back','pack'],
+ ['math','mass'],['faith','face'],['teeth','tease'],['clue','glue'],['back','pack'],
  ['cap','cab'],['year','gear'],['yet','jet']
  ]
 };

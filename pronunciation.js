@@ -76,6 +76,8 @@ function render(){
   '</div>'
  )).join('');
  updateLanguageButtons();
+ const countElement=$('pronPairCount');
+ if(countElement)countElement.textContent=pairs[lang].length+' Wortpaare · '+new Set(pairs[lang].flat()).size+' verschiedene Wörter';
  status.textContent=lang==='de'
   ?'Wähle die Wiedergabe für Wort 1 oder Wort 2 und sprich beide anschließend selbst aus.'
   :'Choose word 1 or word 2 to listen, then practise saying both words yourself.';

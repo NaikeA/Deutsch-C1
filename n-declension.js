@@ -235,6 +235,15 @@ function currentQuestions(){
   return options[0]||null;
  }).filter(Boolean);
  const extras=shuffled.filter(question=>!selected.some(item=>item.id===question.id));
+ if(activeLevel===1&&!targetedMode){
+  const baseCount=Math.min(amount,5);
+  const positiveCount=Math.ceil(baseCount/2);
+  const positives=seededShuffle(selected,dateSeed+'|recognition-positive');
+  const negatives=seededShuffle(extras.filter(question=>!question.nounId),dateSeed+'|recognition-negative');
+  const mixed=[...positives.slice(0,positiveCount),...negatives.slice(0,baseCount-positiveCount)];
+  const remainder=[...positives.slice(positiveCount),...extras.filter(question=>question.nounId)];
+  return [...seededShuffle(mixed,dateSeed+'|recognition-mix'),...remainder].slice(0,amount)
+ }
  return [...selected,...extras].slice(0,amount)
 }
 function masteryLabel(entry){
@@ -247,6 +256,11 @@ function masteryLabel(entry){
 function mistakeKey(question){return (question.nounId||'allgemein')+'|'+(question.case||'none')+'|'+(question.focus||'general')}
 function recordAttempt(question,answer,correct){
  const key=mistakeKey(question);
+ if(question.nounId){
+  const marked=new Set(state.dailyPractice[selectedDate]||[]);
+  marked.add(question.nounId);
+  state.dailyPractice[selectedDate]=[...marked];
+ }
  state.totals.attempts++;if(correct)state.totals.correct++;
  if(question.case){state.totals.cases[question.case].attempts++;if(correct)state.totals.cases[question.case].correct++}
  const errorType=question.errorType||'declension';
@@ -369,7 +383,7 @@ section.querySelector('#nDeclensionCheck').addEventListener('click',()=>{
   attempted++;if(isCorrect)correct++
  });
  save();scoreLabel.textContent=correct+' von '+attempted+' richtig';feedbackLive.textContent=correct+' von '+attempted+' Antworten richtig';
- updateProgress();renderDashboard()
+ renderDailyNouns();updateProgress();renderDashboard()
 });
 section.querySelector('#nDeclensionClear').addEventListener('click',()=>{delete state.answers[stateKey()];save();render()});
 section.querySelector('#nDeclensionRetryErrors').addEventListener('click',()=>{if(!Object.keys(state.mistakes).length)return;targetedMode=!targetedMode;render()});

@@ -136,7 +136,7 @@ const c1Specs=[
  ['nachbar','dat','Obwohl die Nachbarn kaum Zeit hatten, half ich ___ beim Umzug.','mein','freundlich'],
  ['herr','acc','Nachdem die Anmeldung geprüft worden war, bat der Empfang ___ zum Gespräch.','den','unbekannt'],
  ['name','gen','Die Schreibweise ___ ließ sich erst nach einer Rückfrage eindeutig bestätigen.','des','vollständig'],
- ['zeuge','gen','Obwohl mehrere Aussagen voneinander abwichen, wurde die Glaubwürdigkeit ___ nicht angezweifelt.','des','glaubwürdig'],
+ ['zeuge','gen','Obwohl mehrere Aussagen voneinander abwichen, wurde die Glaubwürdigkeit ___ nicht angezweifelt.','des','erfahren'],
  ['prinz','gen','Die Entscheidung ___ wurde öffentlich diskutiert, obwohl der Hof zunächst schweigen wollte.','des','jung'],
  ['held','acc','Obwohl die Geschichte lange zurücklag, zeichneten die Kinder ___ auf ein großes Plakat.','den','mutig'],
  ['bauer','dat','Obwohl die Ernte gut ausgefallen war, sprach die Genossenschaft mit ___ über die Preise.','ihr','ortsansässig'],

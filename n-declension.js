@@ -230,6 +230,7 @@ function recordAttempt(question,answer,correct){
   const existing=state.mistakes[key]||{count:0,nounId:null,case:question.case,focus:question.focus};
   existing.count++;existing.lastDate=today();existing.answer=answer;existing.expected=question.answer;existing.resolved=false;state.mistakes[key]=existing
  }
+ errorButton.disabled=!Object.values(state.mistakes).some(item=>item.count>0&&!item.resolved);
  save()
 }
 function answerIsCorrect(question,value){return question.accepted.some(answer=>normalize(answer)===normalize(value))}

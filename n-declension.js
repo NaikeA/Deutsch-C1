@@ -15,7 +15,7 @@ const nounMap=new Map(nouns.map(noun=>[noun.id,noun]));
 const caseForm=(noun,key)=>({nom:noun.nominative,acc:noun.accusative,dat:noun.dative,gen:noun.genitive})[key];
 const loadState=()=>{try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}')||{}}catch(error){return {}}};
 let state=loadState();
-state.answers=state.answers||{};state.nouns=state.nouns||{};state.mistakes=state.mistakes||{};
+state.answers=state.answers||{};state.nouns=state.nouns||{};state.mistakes=state.mistakes||{};state.dailyPractice=state.dailyPractice||{};state.selectedDate=state.selectedDate||today();
 state.totals=state.totals||{attempts:0,correct:0,cases:{},errorTypes:{}};
 ['nom','acc','dat','gen'].forEach(key=>state.totals.cases[key]=state.totals.cases[key]||{attempts:0,correct:0});
 ['recognition','noun','article','adjective','declension'].forEach(key=>state.totals.errorTypes[key]=state.totals.errorTypes[key]||0);
@@ -165,6 +165,11 @@ const levelDescriptions={
  5:'Wende die Deklination in komplexen Sätzen mit Nebensätzen, Präpositionen und Possessivformen an.'
 };
 let activeLevel=1,targetedMode=false,currentList=[];
+let selectedDate=/^\d{4}-\d{2}-\d{2}$/.test(state.selectedDate)?state.selectedDate:today();
+const dateInput=section.querySelector('#nDeclensionDate');
+const todayButton=section.querySelector('#nDeclensionToday');
+const dailyNounContainer=section.querySelector('#nDeclensionDailyNouns');
+const dailyProgressLabel=section.querySelector('#nDeclensionDailyProgress');
 const countSelect=section.querySelector('#nDeclensionCount');
 const cards=section.querySelector('#nDeclensionCards');
 const progressLabel=section.querySelector('#nDeclensionProgress');
@@ -173,7 +178,7 @@ const levelTitle=section.querySelector('#nDeclensionLevelTitle');
 const levelDescription=section.querySelector('#nDeclensionLevelDescription');
 const errorButton=section.querySelector('#nDeclensionRetryErrors');
 const feedbackLive=section.querySelector('#nDeclensionLive');
-const stateKey=()=>today()+'|'+activeLevel+'|'+(targetedMode?'errors':'daily');
+const stateKey=()=>selectedDate+'|'+activeLevel+'|'+(targetedMode?'errors':'daily');
 const savedEntries=()=>state.answers[stateKey()]||(state.answers[stateKey()]={});
 const hash=value=>{let h=2166136261;for(const char of value){h^=char.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
 const seededShuffle=(array,key)=>{
@@ -191,11 +196,47 @@ function targetedPool(){
  ));
  return [...new Map(matching.map(question=>[question.id,question])).values()];
 }
+function dateOffset(dateString){
+ const parts=dateString.split('-').map(Number);
+ return Math.floor((Date.UTC(parts[0],parts[1]-1,parts[2])-Date.UTC(2026,0,1))/86400000)
+}
+function dailyNouns(){
+ const offset=((dateOffset(selectedDate)%nouns.length)+nouns.length)%nouns.length;
+ return Array.from({length:5},(_,index)=>nouns[(offset+index)%nouns.length])
+}
+function renderDailyNouns(){
+ const selected=dailyNouns();
+ const completed=new Set(state.dailyPractice[selectedDate]||[]);
+ if(dateInput)dateInput.value=selectedDate;
+ dailyNounContainer.innerHTML=selected.map(noun=>{
+  const done=completed.has(noun.id);
+  const rows=[['Nom.',noun.nominative],['Akk.',noun.accusative],['Dat.',noun.dative],['Gen.',noun.genitive]]
+   .map(([label,form])=>'<div class="n-daily-form"><span>'+label+'</span><strong>'+escapeHtml(form)+'</strong></div>').join('');
+  return '<article class="n-daily-noun'+(done?' practised':'')+'"><div class="n-daily-noun-head"><div><strong>'+escapeHtml(noun.nominative)+'</strong><span>'+escapeHtml(noun.meaning)+'</span></div><b>'+(done?'Geübt':'Tageswort')+'</b></div><div class="n-daily-forms">'+rows+'</div><button type="button" data-daily-noun="'+escapeHtml(noun.id)+'" aria-pressed="'+String(done)+'">'+(done?'✓ Geübt · Zurücksetzen':'Als geübt markieren')+'</button></article>'
+ }).join('');
+ const doneCount=completed.size;
+ dailyProgressLabel.textContent=doneCount+' von 5 Nomen geübt';
+}
 function currentQuestions(){
- const pool=targetedMode?targetedPool():bank.filter(question=>question.level===activeLevel);
- const source=pool.length?pool:bank.filter(question=>question.level===activeLevel);
+ const daily=dailyNouns();
+ const dailyIds=new Set(daily.map(noun=>noun.id));
+ const dateSeed=selectedDate+'|'+activeLevel+'|'+(targetedMode?'mistakes':'round');
+ const allForDay=bank.filter(question=>question.level===activeLevel&&(dailyIds.has(question.nounId)||(activeLevel===1&&!question.nounId)));
+ let source=allForDay;
+ if(targetedMode){
+  const errors=targetedPool().filter(question=>dailyIds.has(question.nounId)||(activeLevel===1&&!question.nounId));
+  if(errors.length)source=errors;
+ }
  const amount=Math.max(2,Math.min(10,Number(countSelect.value)||5));
- return seededShuffle(source,today()+'|'+activeLevel+'|'+(targetedMode?'mistakes':'round')).slice(0,amount)
+ const shuffled=seededShuffle(source,dateSeed);
+ if(amount<=5)return shuffled.slice(0,amount);
+ const selected=[];
+ daily.forEach(noun=>{
+  const options=shuffled.filter(question=>question.nounId===noun.id);
+  if(options.length)selected.push(options[0]);
+ });
+ const extras=shuffled.filter(question=>!selected.some(item=>item.id===question.id));
+ return [...selected,...extras].slice(0,amount)
 }
 function masteryLabel(entry){
  if(!entry||!entry.attempts)return {label:'Noch nicht geübt',className:'new'};
@@ -221,9 +262,9 @@ function recordAttempt(question,answer,correct){
   nounProgress.attempts++;
   if(correct){nounProgress.correct++;nounProgress.consecutive++}
   else{
-   nounProgress.mistakes++;nounProgress.consecutive=0;nounProgress.lastMistake=today();
+   nounProgress.mistakes++;nounProgress.consecutive=0;nounProgress.lastMistake=selectedDate;
    const existing=state.mistakes[key]||{count:0,nounId:question.nounId,case:question.case,focus:question.focus};
-   existing.count++;existing.lastDate=today();existing.answer=answer;existing.expected=question.answer;existing.resolved=false;state.mistakes[key]=existing
+   existing.count++;existing.lastDate=selectedDate;existing.answer=answer;existing.expected=question.answer;existing.resolved=false;state.mistakes[key]=existing
   }
   if(question.case){nounProgress.cases[question.case].attempts++;if(correct)nounProgress.cases[question.case].correct++}
  }else if(!correct){
@@ -305,6 +346,7 @@ function renderReference(){
  }).join('')
 }
 function render(){
+ renderDailyNouns();
  currentList=currentQuestions();cards.innerHTML='';
  levelTitle.textContent='Level '+activeLevel+' · '+levelNames[activeLevel];levelDescription.textContent=levelDescriptions[activeLevel];
  currentList.forEach((question,index)=>cards.append(renderQuestion(question,index)));
@@ -322,7 +364,7 @@ section.querySelector('#nDeclensionCheck').addEventListener('click',()=>{
   const previous=saved[question.id],isCorrect=answerIsCorrect(question,answer);
   if(!previous||!previous.checked||normalize(previous.answer)!==normalize(answer)){
    recordAttempt(question,answer,isCorrect);
-   if(isCorrect&&typeof window.recordDailyProgress==='function')window.recordDailyProgress('Grammatik','n-declension:'+today()+':'+question.id,1,2)
+   if(isCorrect&&selectedDate===today()&&typeof window.recordDailyProgress==='function')window.recordDailyProgress('Grammatik','n-declension:'+selectedDate+':'+question.id,1,2)
   }
   saved[question.id]={answer,checked:true,correct:isCorrect};showResult(card,question,answer,isCorrect);
   attempted++;if(isCorrect)correct++
@@ -333,6 +375,21 @@ section.querySelector('#nDeclensionCheck').addEventListener('click',()=>{
 section.querySelector('#nDeclensionClear').addEventListener('click',()=>{delete state.answers[stateKey()];save();render()});
 section.querySelector('#nDeclensionRetryErrors').addEventListener('click',()=>{if(!Object.keys(state.mistakes).length)return;targetedMode=!targetedMode;render()});
 section.querySelectorAll('[data-n-declension-level]').forEach(button=>button.addEventListener('click',()=>{activeLevel=Number(button.dataset.nDeclensionLevel);targetedMode=false;render()}));
+dateInput.addEventListener('change',()=>{
+ if(!dateInput.value)return;
+ selectedDate=dateInput.value;state.selectedDate=selectedDate;targetedMode=false;save();render()
+});
+todayButton.addEventListener('click',()=>{
+ selectedDate=today();state.selectedDate=selectedDate;targetedMode=false;save();render()
+});
+dailyNounContainer.addEventListener('click',event=>{
+ const button=event.target.closest('button[data-daily-noun]');
+ if(!button)return;
+ const nounId=button.dataset.dailyNoun;
+ const marked=new Set(state.dailyPractice[selectedDate]||[]);
+ if(marked.has(nounId))marked.delete(nounId);else marked.add(nounId);
+ state.dailyPractice[selectedDate]=[...marked];save();renderDailyNouns()
+});
 countSelect.value=localStorage.getItem(COUNT_KEY)||'5';
 countSelect.addEventListener('change',()=>{localStorage.setItem(COUNT_KEY,countSelect.value);render()});
 renderReference();render();

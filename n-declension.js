@@ -54,7 +54,7 @@ nouns.forEach(noun=>CASES.forEach(key=>{
 }));
 const adjectiveByNoun={
  kollege:'erfahren',kunde:'langjährig',junge:'neugierig',experte:'erfahren',student:'engagiert',
- praktikant:'neu',patient:'krank',assistent:'zuverlässig',präsident:'amtierend',journalist:'kritisch',
+ praktikant:'neu',patient:'krank',assistent:'zuverlässig',praesident:'amtierend',journalist:'kritisch',
  polizist:'diensthabend',tourist:'ausländisch',kandidat:'geeignet',lieferant:'zuverlässig',
  mensch:'hilfsbereit',nachbar:'freundlich',herr:'unbekannt',name:'vollständig',zeuge:'glaubwürdig',
  prinz:'jung',held:'mutig',bauer:'ortsansässig',gedanke:'durchdacht',glaube:'fest',wille:'stark'
@@ -68,7 +68,7 @@ const frames={
  praktikant:{nom:'___ beginnt heute seine erste Arbeitswoche.',acc:'Die Abteilung stellte ___ nach dem Gespräch ein.',dat:'Die Betreuerin zeigte ___ die Sicherheitsregeln.',gen:'Der Lernfortschritt ___ wurde regelmäßig dokumentiert.'},
  patient:{nom:'___ wartet vor dem Untersuchungszimmer.',acc:'Die Ärztin untersuchte ___ besonders gründlich.',dat:'Die Pflegekraft erklärte ___ die nächsten Schritte.',gen:'Die Behandlung ___ wurde individuell angepasst.'},
  assistent:{nom:'___ koordiniert die Termine des Instituts.',acc:'Die Professorin bat ___ um eine kurze Auswertung.',dat:'Wir besprachen den Ablauf mit ___.',gen:'Die Notizen ___ enthielten alle wichtigen Termine.'},
- präsident:{nom:'___ eröffnete die Sitzung mit einer kurzen Rede.',acc:'Die Delegation begrüßte ___ am Eingang.',dat:'Die Journalistinnen stellten ___ mehrere Fragen.',gen:'Die Erklärung ___ wurde anschließend veröffentlicht.'},
+ praesident:{nom:'___ eröffnete die Sitzung mit einer kurzen Rede.',acc:'Die Delegation begrüßte ___ am Eingang.',dat:'Die Journalistinnen stellten ___ mehrere Fragen.',gen:'Die Erklärung ___ wurde anschließend veröffentlicht.'},
  journalist:{nom:'___ berichtete direkt vom Veranstaltungsort.',acc:'Die Redaktion schickte ___ zum Pressegespräch.',dat:'Die Ministerin antwortete ___ ausführlich.',gen:'Die Recherche ___ wurde mehrfach ausgezeichnet.'},
  polizist:{nom:'___ sicherte den Unfallort ab.',acc:'Die Zeugin erkannte ___ sofort wieder.',dat:'Der Autofahrer schilderte dem ___ den Unfallhergang.',gen:'Die Aussage ___ wurde protokolliert.'},
  tourist:{nom:'___ erkundigt sich nach dem Weg zum Schloss.',acc:'Der Stadtführer begleitete ___ durch die Altstadt.',dat:'Die Einheimischen halfen ___ bei der Orientierung.',gen:'Die Reisegruppe wartete auf die Ankunft ___.'},
@@ -126,7 +126,7 @@ const c1Specs=[
  ['praktikant','acc','Nachdem der Versuch beendet war, lobte die Betreuerin ___ für seine sorgfältige Arbeit.','ihr','neu'],
  ['patient','dat','Obwohl es schon spät war, erklärte die Ärztin ___ die nächsten Schritte.','ihr','krank'],
  ['assistent','gen','Die Unterlagen ___ lagen bereit, bevor die Sitzung begann.','sein','zuverlässig'],
- ['präsident','acc','Obwohl der Empfang verspätet begann, begrüßte die Delegation ___ persönlich.','ihr','amtierend'],
+ ['praesident','acc','Obwohl der Empfang verspätet begann, begrüßte die Delegation ___ persönlich.','ihr','amtierend'],
  ['journalist','dat','Nachdem die Stellungnahme veröffentlicht worden war, antwortete die Ministerin ___ schriftlich.','dem','kritisch'],
  ['polizist','dat','Obwohl die Lage unübersichtlich war, schilderte die Zeugin ___ den Ablauf.','dem','diensthabend'],
  ['tourist','acc','Während die Gruppe auf den Bus wartete, begleitete der Reiseleiter ___ zum Museum.','den','ausländisch'],

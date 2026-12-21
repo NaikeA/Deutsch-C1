@@ -7,7 +7,7 @@ const pairs={
  ['Miete','Mitte'],['Hüte','Hütte'],['Beet','Bett'],['Staat','Stadt'],['Bahn','Bann'],
  ['Kamm','kam'],['Stahl','Stall'],['Höhle','Hölle'],['Düne','dünne'],['Kiste','Küste'],
  ['Biss','Bass'],['Bus','Boss'],['Suppe','Sippe'],['Tisch','Tusch'],['Hut','hat'],
- ['Rot','Rat'],['Weg','Weck'],['Sehne','Söhne'],['Segen','Sägen'],['Lehnen','Löhnen'],
+ ['Rot','Rat'],['Weg','weg'],['Sehne','Söhne'],['Segen','Sägen'],['Lehnen','Löhnen'],
  ['Söhne','Sühne'],['Kern','Korn'],['Mitte','Motte'],['Schloss','Schluss'],['Brot','Brut'],
  ['Buch','Bauch'],['Dach','Doch'],['Beeren','Bären'],['kennen','können'],['schon','schön'],
  ['stellen','stillen'],['Schaf','Schiff'],['Hahn','Hohn'],['Sohle','Säule'],['Kohle','Kuhle'],
@@ -21,7 +21,7 @@ const pairs={
  ['Bahn','Zahn'],['Zahl','Schal'],['Säle','Seele'],['Stühle','Stiele'],['Bühne','Biene'],['Kühl','Kiel'],['Füße','Süße'],['Reisen','Reißen'],['Dose','Rose'],['Seil','Keil'],['Reim','Leim'],['Sinn','Sohn'],['Fisch','Tisch']
  ],
  en:[
- ['ship','sheep'],['bit','beat'],['sit','seat'],['live','leave'],['fill','feel'],
+ ['ship','sheep'],['bit','beat'],['sit','seat'],['lip','leap'],['fill','feel'],
  ['slip','sleep'],['chip','cheap'],['lick','leak'],['hill','heel'],['fit','feet'],
  ['pull','pool'],['full','fool'],['look','Luke'],['food','foot'],['boot','book'],
  ['cap','cup'],['cat','cut'],['hat','hut'],['bat','but'],['bad','bed'],

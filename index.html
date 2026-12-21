@@ -12,7 +12,7 @@
   <title>Deutsch auf C1</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="app-icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=70">
+  <link rel="stylesheet" href="styles.css?v=71">
   <link rel="stylesheet" href="verb-count.css?v=16">
   <link rel="stylesheet" href="listening.css?v=19">
   <link rel="stylesheet" href="playback.css?v=24">
@@ -31,6 +31,11 @@
   </header>
   <main>
     <div class="learning-controls">
+    <div id="tabArrangeToolbar" class="tab-arrange-toolbar">
+      <button id="toggleTabArrange" type="button" class="tab-arrange-toggle" aria-pressed="false">Tabs anordnen</button>
+      <button id="resetTabOrder" type="button" class="tab-arrange-reset" hidden>Standard wiederherstellen</button>
+      <span id="tabArrangeStatus" role="status" aria-live="polite" hidden></span>
+    </div>
     <nav class="main-tabs" aria-label="Lernbereiche">
       <button class="main-tab active" data-view="overview">Übersicht</button>
       <button class="main-tab" data-view="vocabulary">Tageswortschatz</button>
@@ -864,7 +869,7 @@
   <script src="prepositions-context-nouns.js?v=3"></script>
   <script src="prepositions.js?v=23"></script>
   <script src="grammar-expanded.js?v=5"></script>
-  <script src="app.js?v=113"></script>
+  <script src="app.js?v=114"></script>
   <script src="pronunciation.js?v=8"></script>
   <script src="verb-review.js?v=4"></script>
   <script src="daily-defaults.js?v=3"></script>

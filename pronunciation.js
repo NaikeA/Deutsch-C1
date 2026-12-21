@@ -79,10 +79,16 @@ function dateOffset(dateString){
 function getDailyPairs(){
  const list=pairs[lang];
  const offset=((dateOffset(selectedDate)*DAILY_PAIR_COUNT)%list.length+list.length)%list.length;
- return Array.from({length:DAILY_PAIR_COUNT},(_,position)=>{
-  const index=(offset+position)%list.length;
-  return {pair:list[index],index};
- });
+ const selected=[],usedWords=new Set();
+ for(let step=0;step<list.length&&selected.length<DAILY_PAIR_COUNT;step++){
+  const index=(offset+step)%list.length;
+  const pair=list[index];
+  const wordKeys=pair.map(word=>word.toLocaleLowerCase());
+  if(wordKeys.some(word=>usedWords.has(word)))continue;
+  wordKeys.forEach(word=>usedWords.add(word));
+  selected.push({pair,index});
+ }
+ return selected;
 }
 function currentPractised(){
  const key=lang+'|'+selectedDate;

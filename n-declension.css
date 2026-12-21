@@ -99,3 +99,7 @@
 @media(max-width:850px){.n-progress-dashboard{grid-template-columns:1fr 1fr}.n-progress-card:first-child{grid-row:span 2}}
 @media(max-width:700px){.n-declension-head{display:grid}.n-learning-grid{grid-template-columns:1fr}.n-exercise-panel-head{display:grid}.n-level-stats{width:max-content}.n-reference-list{grid-template-columns:1fr}.n-progress-dashboard{grid-template-columns:1fr}.n-progress-card:first-child{grid-row:auto}}
 @media(max-width:560px){.n-declension-studio{padding:.9rem}.n-level-tabs{display:grid;grid-template-columns:1fr 1fr}.n-level-tab:last-child{grid-column:1/-1}.n-level-tab{justify-content:flex-start}.n-round-toolbar,.n-declension-actions{align-items:flex-start;flex-direction:column}.n-declension-actions>div{display:grid;width:100%}.n-declension-actions button,.n-retry-errors{width:100%}}
+
+.n-ending-examples{display:grid;grid-template-columns:52px 1fr;gap:.28rem .65rem;margin-top:.7rem;padding:.7rem;border-radius:9px;background:#f5f8f5}
+.n-ending-examples span{font-size:.76rem;color:#63766b;font-weight:800}
+.n-ending-examples strong{font-size:.82rem;color:#244b39}

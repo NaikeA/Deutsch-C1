@@ -311,7 +311,7 @@ function render(){
  section.querySelectorAll('[data-n-declension-level]').forEach(button=>{
   const active=Number(button.dataset.nDeclensionLevel)===activeLevel;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active))
  });
- errorButton.classList.toggle('active',targetedMode);errorButton.disabled=!Object.values(state.mistakes).some(item=>item.count>0&&!item.resolved);
+ errorButton.classList.toggle('active',targetedMode);errorButton.disabled=!targetedMode&&!Object.values(state.mistakes).some(item=>item.count>0&&!item.resolved);errorButton.textContent=targetedMode?'Zur Tagesrunde zurück':'Meine Fehler gezielt wiederholen';
  scoreLabel.textContent='Noch nicht geprüft';updateProgress();renderDashboard()
 }
 section.querySelector('#nDeclensionCheck').addEventListener('click',()=>{

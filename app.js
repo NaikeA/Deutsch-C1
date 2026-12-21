@@ -1141,6 +1141,90 @@ setInterval(()=>{
 function showView(name){if(!viewMap[name])name='overview';if(name!=='listening'&&listeningUtterance)stopListening();if(name.startsWith('lab-')){activeLab=name.slice(4);document.querySelectorAll('.lab-tab').forEach(x=>x.classList.toggle('active',x.dataset.lab===activeLab));renderLab()}allViews.forEach(x=>x.hidden=true);viewMap[name].forEach(s=>document.querySelectorAll(s).forEach(x=>x.hidden=false));document.querySelectorAll('.main-tab').forEach(x=>{const on=x.dataset.view===name||(name==='lab'&&x.dataset.view===`lab-${activeLab}`);x.classList.toggle('active',on);x.setAttribute('aria-selected',on)});localStorage.setItem(VIEW_KEY,name);selectSectionTimer(name);window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('[data-go-view]').forEach(card=>card.addEventListener('click',()=>{const labTarget=card.dataset.goLab;if(labTarget){activeLab=labTarget;document.querySelectorAll('.lab-tab').forEach(x=>x.classList.toggle('active',x.dataset.lab===labTarget));renderLab()}showView(card.dataset.goView)}));
 document.querySelector('#openListeningOverview')?.addEventListener('click',event=>{event.stopImmediatePropagation();showView('listening')},{capture:true});
+
+const TAB_ORDER_KEY='deutsch-c1-tab-order-v1';
+function initTabArrangement(){
+ const nav=document.querySelector('.main-tabs');
+ const toggle=document.querySelector('#toggleTabArrange');
+ const reset=document.querySelector('#resetTabOrder');
+ const status=document.querySelector('#tabArrangeStatus');
+ if(!nav||!toggle||!reset||!status)return;
+ const originalButtons=[...nav.querySelectorAll('.main-tab')];
+ const originalItems=originalButtons.map(button=>{
+  const item=document.createElement('div');item.className='main-tab-item';
+  nav.insertBefore(item,button);item.append(button);
+  const actions=document.createElement('div');actions.className='tab-order-actions';actions.setAttribute('aria-label','Tab-Reihenfolge');
+  const up=document.createElement('button');up.type='button';up.className='tab-move-up';up.textContent='↑';up.title='Nach oben verschieben';
+  const down=document.createElement('button');down.type='button';down.className='tab-move-down';down.textContent='↓';down.title='Nach unten verschieben';
+  actions.append(up,down);item.append(actions);
+  up.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();moveItem(item,-1)});
+  down.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();moveItem(item,1)});
+  item.addEventListener('dragstart',event=>{
+   if(!editing){event.preventDefault();return}
+   dragging=item;item.classList.add('dragging');event.dataTransfer.effectAllowed='move';event.dataTransfer.setData('text/plain',button.dataset.view);
+  });
+  item.addEventListener('dragover',event=>{
+   if(!editing||!dragging||dragging===item)return;
+   event.preventDefault();event.dataTransfer.dropEffect='move';item.classList.add('drag-over');
+  });
+  item.addEventListener('dragleave',()=>item.classList.remove('drag-over'));
+  item.addEventListener('drop',event=>{
+   if(!editing||!dragging||dragging===item)return;
+   event.preventDefault();item.classList.remove('drag-over');
+   const order=currentItems(),from=order.indexOf(dragging),to=order.indexOf(item);
+   if(from<0||to<0)return;
+   const rect=item.getBoundingClientRect(),after=event.clientX>rect.left+rect.width/2;
+   let insertion=to+(after?1:0);order.splice(from,1);if(from<insertion)insertion--;
+   order.splice(Math.max(0,Math.min(order.length,insertion)),0,dragging);applyOrder(order);
+   status.textContent='Reihenfolge gespeichert.';
+  });
+  item.addEventListener('dragend',()=>{
+   item.classList.remove('dragging');nav.querySelectorAll('.drag-over').forEach(node=>node.classList.remove('drag-over'));dragging=null;
+  });
+  return item;
+ });
+ const defaults=[...originalItems];
+ let editing=false,dragging=null;
+ const currentItems=()=>[...nav.querySelectorAll(':scope > .main-tab-item')];
+ function updateMoveButtons(){
+  const items=currentItems();
+  items.forEach((item,index)=>{
+   const up=item.querySelector('.tab-move-up'),down=item.querySelector('.tab-move-down');
+   up.disabled=index===0;down.disabled=index===items.length-1;
+   const label=item.querySelector('.main-tab').textContent.trim();
+   up.setAttribute('aria-label',label+' nach oben verschieben');down.setAttribute('aria-label',label+' nach unten verschieben');
+   item.setAttribute('aria-posinset',String(index+1));item.setAttribute('aria-setsize',String(items.length));
+  });
+ }
+ function saveOrder(){
+  localStorage.setItem(TAB_ORDER_KEY,JSON.stringify(currentItems().map(item=>item.querySelector('.main-tab').dataset.view)));
+  updateMoveButtons();
+ }
+ function applyOrder(items){items.forEach(item=>nav.append(item));saveOrder()}
+ function moveItem(item,direction){
+  const items=currentItems(),index=items.indexOf(item),next=index+direction;
+  if(next<0||next>=items.length)return;
+  [items[index],items[next]]=[items[next],items[index]];applyOrder(items);status.textContent='Reihenfolge gespeichert.';
+ }
+ function setEditMode(enabled){
+  editing=enabled;nav.classList.toggle('tab-arranging',editing);currentItems().forEach(item=>{item.draggable=editing});
+  toggle.textContent=editing?'Fertig':'Tabs anordnen';toggle.setAttribute('aria-pressed',String(editing));
+  reset.hidden=!editing;status.hidden=!editing;
+  status.textContent=editing?'Ziehe Tabs an eine neue Stelle oder nutze ↑ und ↓. Änderungen werden automatisch gespeichert.':'';
+ }
+ let saved=[];
+ try{saved=JSON.parse(localStorage.getItem(TAB_ORDER_KEY)||'[]')}catch(_){saved=[]}
+ if(Array.isArray(saved)){
+  const valid=saved.filter((view,index)=>originalItems.some(item=>item.querySelector('.main-tab').dataset.view===view)&&saved.indexOf(view)===index);
+  const ordered=[...valid.map(view=>originalItems.find(item=>item.querySelector('.main-tab').dataset.view===view)),...originalItems.filter(item=>!valid.includes(item.querySelector('.main-tab').dataset.view))];
+  applyOrder(ordered);
+ }else applyOrder(originalItems);
+ toggle.addEventListener('click',()=>setEditMode(!editing));
+ reset.addEventListener('click',()=>{applyOrder([...defaults]);status.textContent='Standardreihenfolge wiederhergestellt.'});
+ setEditMode(false);
+}
+initTabArrangement();
+
 document.querySelectorAll('.main-tab').forEach(btn=>btn.addEventListener('click',()=>showView(btn.dataset.view)));showView(localStorage.getItem(VIEW_KEY)||'overview');
 let deferredInstallPrompt=null;const installApp=document.querySelector('#installApp');const appToolStatus=document.querySelector('#appToolStatus');
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredInstallPrompt=event;installApp.hidden=false;appToolStatus.textContent='Die App kann jetzt auf diesem Gerät installiert werden.'});

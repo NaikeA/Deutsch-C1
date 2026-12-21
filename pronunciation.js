@@ -126,3 +126,4 @@ window.addEventListener('pagehide',()=>{
  if('speechSynthesis'in window)window.speechSynthesis.cancel();
 });
 })();
+/* Expanded language-specific minimal-pair bank. */

@@ -141,8 +141,8 @@ const c1Specs=[
  ['held','acc','Obwohl die Geschichte lange zurücklag, zeichneten die Kinder ___ auf ein großes Plakat.','den','mutig'],
  ['bauer','dat','Obwohl die Ernte gut ausgefallen war, sprach die Genossenschaft mit ___ über die Preise.','ihr','ortsansässig'],
  ['gedanke','gen','Die Tragweite ___ wurde erst deutlich, nachdem alle Folgen sorgfältig geprüft worden waren.','dieses','durchdacht'],
- ['glaube','dat','Obwohl sie lange gezweifelt hatte, hielt sie an ___ fest.','ihr','fest'],
- ['wille','gen','Die Stärke ___ half ihm, auch nach mehreren Rückschlägen weiterzumachen.','sein','stark']
+ ['glaube','acc','Obwohl sie lange gezweifelt hatte, fand sie durch ___ wieder Zuversicht.','ihr','fest'],
+ ['wille','acc','Obwohl mehrere Rückschläge ihn belasteten, verlor er ___ nicht.','sein','stark']
 ];
 const fixedDeterminers={dem:'dem',den:'den',des:'des',jedes:'jedes',dieses:'dieses'};
 c1Specs.forEach(spec=>{

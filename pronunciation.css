@@ -23,3 +23,5 @@
  .pron-pair-buttons{gap:5px}
  .pron-pair button{min-width:39px;padding:7px}
 }
+
+.pron-pair-count{display:inline-block;margin-left:.35rem;color:var(--green);font-size:.77rem;font-weight:750}

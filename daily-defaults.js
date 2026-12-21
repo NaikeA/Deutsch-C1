@@ -6,6 +6,7 @@ const configurations=[
   {name:'verbs',overview:'#defaultVerbCount',exercise:'#verbCount',storage:'deutsch-c1-verb-count-v1',fallback:'2'},
   {name:'cases',overview:'#defaultCaseCount',exercise:'#caseCount',storage:'deutsch-c1-case-count-v1',fallback:'5'},
   {name:'declension',overview:'#defaultDeclensionCount',exercise:'#declensionCount',storage:'deutsch-c1-declension-count-v1',fallback:'5'},
+  {name:'nDeclension',overview:'#defaultNDeclensionCount',exercise:'#nDeclensionCount',storage:'deutsch-c1-n-declension-count-v1',fallback:'5'},
   {name:'prepositions',overview:'#defaultPrepositionCount',exercise:'#prepositionCount',storage:'deutsch-c1-preposition-count-v1',fallback:'5'}
 ];
 let preferences={};

@@ -103,3 +103,44 @@
 .n-ending-examples{display:grid;grid-template-columns:52px 1fr;gap:.28rem .65rem;margin-top:.7rem;padding:.7rem;border-radius:9px;background:#f5f8f5}
 .n-ending-examples span{font-size:.76rem;color:#63766b;font-weight:800}
 .n-ending-examples strong{font-size:.82rem;color:#244b39}
+
+/* Calendar-based daily noun list */
+.n-daily-plan{margin:1rem 0 1.15rem;padding:1rem 1.1rem;border:1px solid #cbdcd2;border-radius:17px;background:#fff}
+.n-daily-plan-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+.n-daily-plan-head h3{margin:.15rem 0 .35rem;font-size:1.15rem}
+.n-daily-plan-head p:not(.kicker){margin:0;color:#5a6e64;font-size:.86rem;line-height:1.5;max-width:680px}
+.n-calendar-controls{display:flex;align-items:flex-end;gap:.55rem;flex:none}
+.n-calendar-controls label{display:grid;gap:.3rem;color:#596e62;font-size:.73rem;font-weight:750}
+.n-calendar-controls input{min-height:40px;padding:.5rem .65rem;border:1px solid #cbdad1;border-radius:9px;background:#fff;color:#173b30;font:inherit}
+.n-calendar-today{min-height:40px;padding:.55rem .8rem;border:1px solid #b9d1c3;border-radius:9px;background:#f3f8f4;color:#087354;font:750 .78rem 'DM Sans',sans-serif;cursor:pointer}
+.n-daily-progress{display:flex;justify-content:space-between;align-items:center;gap:.7rem;margin:.9rem 0 .65rem;color:#597066;font-size:.78rem}
+.n-daily-progress strong{color:#087354;font-size:.86rem}
+.n-daily-nouns{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.55rem}
+.n-daily-noun{min-width:0;padding:.65rem;border:1px solid #d7e3da;border-radius:11px;background:#fafcf9;display:grid;gap:.55rem}
+.n-daily-noun.practised{border-color:#9fc9ae;background:#f0f8f2}
+.n-daily-noun-head{display:flex;justify-content:space-between;align-items:flex-start;gap:.3rem}
+.n-daily-noun-head>div{display:grid;gap:.15rem;min-width:0}
+.n-daily-noun-head>div strong{font-size:.85rem;overflow-wrap:anywhere}
+.n-daily-noun-head>div span{font-size:.68rem;color:#6b7b72}
+.n-daily-noun-head>b{flex:none;padding:.2rem .3rem;border-radius:5px;background:#edf3ee;color:#557264;font-size:.58rem}
+.n-daily-noun.practised .n-daily-noun-head>b{background:#dff1e4;color:#08734f}
+.n-daily-forms{display:grid;grid-template-columns:1fr;gap:.18rem}
+.n-daily-form{display:grid;grid-template-columns:31px minmax(0,1fr);gap:.25rem;align-items:baseline;padding:.18rem .25rem;border-radius:5px;background:#f0f5f0}
+.n-daily-form span{font-size:.62rem;color:#718077}
+.n-daily-form strong{font-size:.7rem;color:#234d3a;overflow-wrap:anywhere}
+.n-daily-noun button{width:100%;border:1px solid #b9d1c3;border-radius:7px;background:#fff;color:#087354;padding:.45rem .35rem;font:700 .68rem 'DM Sans',sans-serif;cursor:pointer}
+.n-daily-noun.practised button{background:#e2f3e8;border-color:#95c4a4}
+.n-daily-noun button:hover,.n-daily-noun button:focus-visible{background:#087354;color:#fff;outline:0}
+.n-theory-panel{margin:1rem 0 1.25rem;border:1px solid #d2e0d6;border-radius:15px;background:#f7faf7;overflow:hidden}
+.n-theory-panel>summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.9rem 1rem;cursor:pointer;list-style:none}
+.n-theory-panel>summary::-webkit-details-marker{display:none}
+.n-theory-panel>summary>span:first-child{display:grid;gap:.2rem}
+.n-theory-panel>summary b{font-size:.95rem;color:#1c4d38}
+.n-theory-panel>summary small{font-size:.76rem;color:#687970}
+.n-theory-toggle{flex:none;padding:.38rem .6rem;border:1px solid #c7d9cd;border-radius:7px;background:#fff;color:#426453;font-size:.7rem;font-weight:750}
+.n-theory-panel[open]>summary{border-bottom:1px solid #e0e9e2;background:#f0f6f1}
+.n-theory-panel .n-learning-grid{padding:.85rem;margin:0}
+.n-theory-panel:not([open]) .n-learning-grid{display:none}
+@media(max-width:980px){.n-daily-nouns{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.n-daily-plan-head{display:grid}.n-calendar-controls{justify-content:flex-start}.n-daily-nouns{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.n-daily-nouns{grid-template-columns:1fr}.n-daily-progress{align-items:flex-start;flex-direction:column}.n-theory-panel>summary{align-items:flex-start}.n-theory-toggle{font-size:.64rem}}

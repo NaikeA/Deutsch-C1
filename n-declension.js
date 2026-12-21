@@ -122,7 +122,7 @@ const c1Specs=[
  ['kunde','acc','Nachdem die Reklamation eingegangen war, kontaktierte der Servicemitarbeiter ___ noch am selben Nachmittag.','unser','langjährig'],
  ['junge','acc','Obwohl es bereits spät war, brachte die Betreuerin ___ sicher nach Hause.','ihr','klein'],
  ['experte','gen','Die Empfehlung ___ wurde berücksichtigt, obwohl zunächst Zweifel bestanden hatten.','sein','erfahren'],
- ['student','dat','Obwohl die Frist knapp war, half die Tutorin ___ bei der Anmeldung.','sein','engagiert'],
+ ['student','dat','Obwohl der Student nervös war, half die Tutorin ___ bei der Anmeldung.','ihr','engagiert'],
  ['praktikant','acc','Nachdem der Versuch beendet war, lobte die Betreuerin ___ für seine sorgfältige Arbeit.','ihr','neu'],
  ['patient','dat','Obwohl es schon spät war, erklärte die Ärztin ___ die nächsten Schritte.','ihr','krank'],
  ['assistent','gen','Die Unterlagen ___ lagen bereit, bevor die Sitzung begann.','sein','zuverlässig'],
@@ -182,7 +182,7 @@ const seededShuffle=(array,key)=>{
  return result
 };
 function targetedPool(){
- const mistakes=Object.values(state.mistakes).filter(item=>item.count>0);
+ const mistakes=Object.values(state.mistakes).filter(item=>item.count>0&&!item.resolved);
  if(!mistakes.length)return [];
  const ranked=mistakes.sort((a,b)=>b.count-a.count);
  const matching=bank.filter(question=>question.level===activeLevel&&ranked.some(mistake=>
@@ -200,7 +200,7 @@ function currentQuestions(){
 function masteryLabel(entry){
  if(!entry||!entry.attempts)return {label:'Noch nicht geübt',className:'new'};
  const accuracy=entry.correct/entry.attempts;
- if(entry.attempts>=5&&accuracy>=.9&&entry.consecutive>=2)return {label:'Gemeistert',className:'mastered'};
+ if(entry.attempts>=5&&accuracy>=.9&&entry.consecutive>=2&&CASES.every(key=>entry.cases[key]?.correct>0))return {label:'Gemeistert',className:'mastered'};
  if(entry.attempts>=2&&accuracy>=.75)return {label:'Auf gutem Weg',className:'building'};
  return {label:'Im Aufbau',className:'learning'}
 }
@@ -212,6 +212,10 @@ function recordAttempt(question,answer,correct){
  const errorType=question.errorType||'declension';
  if(state.totals.errorTypes[errorType]===undefined)state.totals.errorTypes[errorType]=0;
  if(!correct)state.totals.errorTypes[errorType]++;
+ if(state.mistakes[key]){
+  if(correct)state.mistakes[key].resolved=true;
+  else state.mistakes[key].resolved=false;
+ }
  const nounProgress=question.nounId?ensureNounProgress(question.nounId):null;
  if(nounProgress){
   nounProgress.attempts++;
@@ -219,7 +223,7 @@ function recordAttempt(question,answer,correct){
   else{
    nounProgress.mistakes++;nounProgress.consecutive=0;nounProgress.lastMistake=today();
    const existing=state.mistakes[key]||{count:0,nounId:question.nounId,case:question.case,focus:question.focus};
-   existing.count++;existing.lastDate=today();existing.answer=answer;existing.expected=question.answer;state.mistakes[key]=existing
+   existing.count++;existing.lastDate=today();existing.answer=answer;existing.expected=question.answer;existing.resolved=false;state.mistakes[key]=existing
   }
   if(question.case){nounProgress.cases[question.case].attempts++;if(correct)nounProgress.cases[question.case].correct++}
  }else if(!correct){
@@ -302,7 +306,7 @@ function render(){
  section.querySelectorAll('[data-n-declension-level]').forEach(button=>{
   const active=Number(button.dataset.nDeclensionLevel)===activeLevel;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active))
  });
- errorButton.classList.toggle('active',targetedMode);errorButton.disabled=Object.keys(state.mistakes).length===0;
+ errorButton.classList.toggle('active',targetedMode);errorButton.disabled=!Object.values(state.mistakes).some(item=>item.count>0&&!item.resolved);
  scoreLabel.textContent='Noch nicht geprüft';updateProgress();renderDashboard()
 }
 section.querySelector('#nDeclensionCheck').addEventListener('click',()=>{

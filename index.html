@@ -165,38 +165,21 @@
 
 
     <section hidden class="pronunciation-studio" aria-labelledby="pronunciationTitle">
-      <div class="pron-hero">
-        <div><p class="kicker">ENGLISH & DEUTSCH · 12-WOCHEN-PROGRAMM</p><h2 id="pronunciationTitle">Pronunciation Coach</h2><p>Sprich klar und natürlich. Trainiere Laute, Wortakzent, Rhythmus und verständliche Alltagssprache – ohne einen bestimmten Herkunftsakzent nachahmen zu müssen.</p></div>
-        <div class="pron-hero-stat"><strong id="pronStreak">0</strong><span>Trainingstage</span></div>
-      </div>
-      <div class="pron-language-switch" role="group" aria-label="Sprache wählen"><button type="button" class="active" data-pron-lang="de">Deutsch · Hochdeutsch</button><button type="button" data-pron-lang="en">English · Neutral</button></div>
-      <div class="pron-overview">
-        <article class="pron-card pron-progress-card"><div class="pron-card-head"><div><p class="kicker">DEIN PROGRAMM</p><h3 id="pronPhaseTitle">Woche 1 · Grundlagen</h3></div><span class="pron-pill" id="pronWeekLabel">Woche 1 / 12</span></div><div class="pron-progress-track"><i id="pronWeekProgress"></i></div><p id="pronPhaseText">Laute erkennen und gezielt bilden.</p><div class="pron-stats"><div><strong id="pronSessions">0</strong><span>Einheiten</span></div><div><strong id="pronMinutes">0</strong><span>Minuten</span></div><div><strong id="pronScore">–</strong><span>Selbsteinschätzung</span></div></div></article>
-        <article class="pron-card"><p class="kicker">HEUTE</p><h3 id="pronTodayTitle">Deine 30-Minuten-Einheit</h3><p id="pronTodayFocus">Höre genau hin, sprich nach und nimm dich auf.</p><ol class="pron-today-list"><li>5 Min · Hören und unterscheiden</li><li>10 Min · Laut- und Artikulationsübung</li><li>10 Min · Shadowing und Sprechen</li><li>5 Min · Aufnahme und Reflexion</li></ol></article>
-      </div>
-      <div class="pron-main-grid">
-        <article class="pron-card pron-exercise-card">
-          <div class="pron-card-head"><div><p class="kicker">AKTUELLE ÜBUNG</p><h3 id="pronExerciseTitle">Klang und Artikulation</h3></div><span class="pron-pill" id="pronExerciseTag">5 Minuten</span></div>
-          <p id="pronExerciseIntro" class="pron-muted"></p>
-          <div class="pron-target-box"><span>SPRACHBEISPIEL</span><strong id="pronTarget">Guten Morgen. Wie geht es Ihnen?</strong><p id="pronTargetTip"></p></div>
-          <div class="pron-controls"><label>Referenzstimme<select id="pronVoice"></select></label><label>Tempo<select id="pronRate"><option value="0.75">0,75×</option><option value="0.85">0,85×</option><option value="1" selected>1,0×</option><option value="1.15">1,15×</option></select></label></div>
-          <div class="pron-action-row"><button type="button" class="pron-primary" id="pronListen">▶ Referenz anhören</button><button type="button" class="pron-secondary" id="pronStop">Stopp</button></div>
-          <div class="pron-action-row"><button type="button" class="pron-secondary" id="pronRecord">● Aufnahme starten</button><button type="button" class="pron-secondary" id="pronPlayRecording" disabled>▶ Aufnahme anhören</button></div>
-          <p id="pronRecordStatus" class="pron-status" role="status">Aufnahme benötigt Mikrofonzugriff und eine sichere Verbindung (HTTPS) oder die installierte App.</p>
-          <div class="pron-transcript-wrap"><label for="pronTranscript">Dein gesprochener Text / deine Beobachtung</label><textarea id="pronTranscript" rows="3" placeholder="Schreibe hier auf, was du gesprochen hast oder was dir aufgefallen ist …"></textarea><button type="button" class="pron-secondary" id="pronRecognize">Spracherkennung versuchen</button><small>Die Spracherkennung ist browserabhängig und kann Fehler machen. Sie bewertet keine einzelnen Laute.</small></div>
-          <div class="pron-selfcheck"><h4>Selbstkontrolle</h4><label><input type="checkbox" data-pron-check="sounds"> Die Laute waren deutlich.</label><label><input type="checkbox" data-pron-check="stress"> Wort- und Satzakzent waren passend.</label><label><input type="checkbox" data-pron-check="rhythm"> Pausen und Rhythmus klangen natürlich.</label><label><input type="checkbox" data-pron-check="clarity"> Die Aussage war beim Anhören leicht verständlich.</label></div>
-          <label class="pron-rating-label">Wie verständlich klang deine Aufnahme? <output id="pronRatingValue">3 / 5</output><input id="pronRating" type="range" min="1" max="5" value="3"></label>
-          <button type="button" class="pron-primary pron-save" id="pronComplete">Einheit abschließen und speichern</button>
-          <p id="pronSaveStatus" class="pron-status" role="status"></p>
-        </article>
-        <aside class="pron-side">
-          <article class="pron-card"><p class="kicker">LAUT-TRAINING</p><h3>Minimalpaare</h3><p class="pron-muted">Höre den Unterschied und sprich beide Wörter bewusst aus.</p><div id="pronPairs" class="pron-pairs"></div></article>
-          <article class="pron-card"><p class="kicker">DEIN FEHLERNOTIZBUCH</p><h3>Wiederkehrende Muster</h3><textarea id="pronNotes" rows="4" placeholder="z. B. lange und kurze Vokale unterscheiden …"></textarea><button type="button" class="pron-secondary" id="pronSaveNotes">Notiz speichern</button><p id="pronNotesStatus" class="pron-status"></p></article>
-        </aside>
-      </div>
-      <article class="pron-card pron-weekly"><div class="pron-card-head"><div><p class="kicker">12-WOCHEN-ROADMAP</p><h3>Dein Lernpfad</h3></div><span class="pron-muted">6 Trainingstage pro Woche</span></div><div id="pronRoadmap" class="pron-roadmap"></div></article>
-      <article class="pron-card pron-history"><div class="pron-card-head"><div><p class="kicker">FORTSCHRITT</p><h3>Deine letzten Einheiten</h3></div><button type="button" class="pron-secondary" id="pronExport">Verlauf exportieren</button></div><div id="pronHistory"><p class="pron-muted">Noch keine Einheiten gespeichert.</p></div></article>
-      <p class="pron-disclaimer">Hinweis: Der Coach nutzt die im Browser bzw. Gerät verfügbaren Stimmen und optional die Spracherkennung. Er erstellt keine medizinische oder phonetisch präzise automatische Akzentbewertung. Für eine belastbare Lautdiagnose ist zusätzliches Feedback einer qualifizierten Lehrkraft sinnvoll.</p>
+      <article class="pron-card pron-minimalpairs-card">
+        <p class="kicker">LAUT-TRAINING</p>
+        <div class="pron-minimalpairs-heading">
+          <div>
+            <h2 id="pronunciationTitle">Minimalpaare</h2>
+            <p class="pron-muted">Höre den Unterschied und sprich beide Wörter bewusst aus.</p>
+          </div>
+          <div class="pron-language-switch" role="group" aria-label="Sprache wählen">
+            <button type="button" class="active" data-pron-lang="de" aria-pressed="true">Deutsch</button>
+            <button type="button" data-pron-lang="en" aria-pressed="false">English</button>
+          </div>
+        </div>
+        <div id="pronPairs" class="pron-pairs" aria-label="Minimalpaar-Übungen"></div>
+        <p id="pronPairStatus" class="pron-pair-status" role="status" aria-live="polite">Wähle die Wiedergabe für Wort 1 oder Wort 2 und sprich beide anschließend selbst aus.</p>
+      </article>
     </section>
 
     <section hidden class="writing-studio" id="schreiben">

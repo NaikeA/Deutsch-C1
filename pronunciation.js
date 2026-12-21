@@ -3,18 +3,48 @@
 const KEY='deutsch-c1-pronunciation-coach-v1';
 const pairs={
  de:[
-  ['bieten','bitten'],
-  ['Ofen','offen'],
-  ['fühlen','füllen'],
-  ['Kirche','Kirsche'],
-  ['Wahl','Wall']
+ ['bieten','bitten'],['Ofen','offen'],['fühlen','füllen'],['Kirche','Kirsche'],['Wahl','Wall'],
+ ['Miete','Mitte'],['Hüte','Hütte'],['Beet','Bett'],['Staat','Stadt'],['Bahn','Bann'],
+ ['Kamm','kam'],['Stahl','Stall'],['Höhle','Hölle'],['Düne','dünne'],['Kiste','Küste'],
+ ['Biss','Bass'],['Bus','Boss'],['Suppe','Sippe'],['Tisch','Tusch'],['Hut','hat'],
+ ['Rot','Rat'],['Weg','Weck'],['Sehne','Söhne'],['Segen','Sägen'],['Lehnen','Löhnen'],
+ ['Söhne','Sühne'],['Kern','Korn'],['Mitte','Motte'],['Schloss','Schluss'],['Brot','Brut'],
+ ['Buch','Bauch'],['Dach','Doch'],['Beeren','Bären'],['kennen','können'],['schon','schön'],
+ ['stellen','stillen'],['Schaf','Schiff'],['Hahn','Hohn'],['Sohle','Säule'],['Kohle','Kuhle'],
+ ['Rolle','Rille'],['Sack','Sock'],['Riss','Ross'],['Mund','Mond'],['Rost','Rast'],
+ ['Sitz','Satz'],['Fluss','Floß'],['Kamm','komm'],['Mann','Mohn'],['Stiel','Stuhl'],
+ ['Wand','Wind'],['Vase','Phase'],['Suppe','Puppe'],['Tasse','Tasche'],['Kasse','Gasse'],
+ ['Kasse','Tasse'],['Kanne','Tanne'],['Keller','Teller'],['Bier','Tier'],['Hut','Mut'],
+ ['Hase','Nase'],['Maus','Haus'],['Buch','Tuch'],['Korn','Horn'],['Kamm','Damm'],
+ ['Kern','Gern'],['Kleid','Leid'],['Miete','Niete'],['Wand','Land'],['Wein','Bein'],
+ ['Wahl','Mahl'],['Reise','Leise'],['Lippe','Rippe'],['Kuh','Schuh'],['Wissen','Wischen'],
+ ['Bahn','Zahn'],['Zahl','Schal']
  ],
  en:[
-  ['ship','sheep'],
-  ['live','leave'],
-  ['full','fool'],
-  ['fan','van'],
-  ['west','vest']
+ ['ship','sheep'],['bit','beat'],['sit','seat'],['live','leave'],['fill','feel'],
+ ['slip','sleep'],['chip','cheap'],['lick','leak'],['hill','heel'],['fit','feet'],
+ ['pull','pool'],['full','fool'],['look','Luke'],['food','foot'],['boot','book'],
+ ['cap','cup'],['cat','cut'],['hat','hut'],['bat','but'],['bad','bed'],
+ ['man','men'],['pan','pen'],['sat','set'],['bag','beg'],['back','buck'],
+ ['match','much'],['hot','hat'],['not','net'],['bet','bat'],['mass','mess'],
+ ['pack','peck'],['lack','lick'],['rag','rug'],['fan','fun'],['ran','run'],
+ ['bin','bean'],['bid','bead'],['mill','meal'],['list','least'],['wet','wait'],
+ ['pen','pain'],['cut','cute'],['bit','bite'],['late','let'],['mate','met'],
+ ['seed','said'],['peel','pail'],['pool','pole'],['road','rod'],['fool','fall'],
+ ['coat','cot'],
+ ['fan','van'],['fine','vine'],['vest','west'],['berry','very'],['wine','vine'],
+ ['thin','tin'],['think','sink'],['three','tree'],['thank','tank'],['they','day'],
+ ['then','den'],['those','doze'],['thigh','tie'],['seal','zeal'],['sip','zip'],
+ ['Sue','zoo'],['price','prize'],['rice','rise'],['safe','save'],['leaf','leave'],
+ ['bet','bed'],['coat','code'],['right','light'],['rock','lock'],['pray','play'],
+ ['clown','crown'],['fly','fry'],['choke','joke'],['chop','shop'],['batch','bash'],
+ ['watch','wash'],['yet','get'],['jeep','cheap'],['goat','coat'],['gate','date'],
+ ['came','game'],['pat','bat'],['tie','die'],['pin','bin'],['park','bark'],
+ ['cold','gold'],['tall','call'],['lake','rake'],['load','road'],['rice','lice'],
+ ['worse','verse'],['veil','wail'],['few','view'],['peace','peas'],['loose','lose'],
+ ['bus','buzz'],['thin','sin'],['thick','sick'],['three','free'],['bath','bass'],
+ ['math','mass'],['both','boats'],['teeth','tease'],['clue','glue'],['back','pack'],
+ ['cap','cab'],['year','gear'],['yet','jet']
  ]
 };
 const $=id=>document.getElementById(id);

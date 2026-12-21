@@ -229,12 +229,11 @@ function currentQuestions(){
  }
  const amount=Math.max(2,Math.min(10,Number(countSelect.value)||5));
  const shuffled=seededShuffle(source,dateSeed);
- if(amount<=5)return shuffled.slice(0,amount);
- const selected=[];
- daily.forEach(noun=>{
-  const options=shuffled.filter(question=>question.nounId===noun.id);
-  if(options.length)selected.push(options[0]);
- });
+ const selected=daily.map(noun=>{
+  let options=shuffled.filter(question=>question.nounId===noun.id);
+  if(!options.length)options=seededShuffle(allForDay.filter(question=>question.nounId===noun.id),dateSeed+'|fallback|'+noun.id);
+  return options[0]||null;
+ }).filter(Boolean);
  const extras=shuffled.filter(question=>!selected.some(item=>item.id===question.id));
  return [...selected,...extras].slice(0,amount)
 }

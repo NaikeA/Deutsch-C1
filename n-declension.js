@@ -201,7 +201,7 @@ function dateOffset(dateString){
  return Math.floor((Date.UTC(parts[0],parts[1]-1,parts[2])-Date.UTC(2026,0,1))/86400000)
 }
 function dailyNouns(){
- const offset=((dateOffset(selectedDate)%nouns.length)+nouns.length)%nouns.length;
+ const offset=(((dateOffset(selectedDate)*5)%nouns.length)+nouns.length)%nouns.length;
  return Array.from({length:5},(_,index)=>nouns[(offset+index)%nouns.length])
 }
 function renderDailyNouns(){

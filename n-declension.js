@@ -228,7 +228,7 @@ function recordAttempt(question,answer,correct){
   if(question.case){nounProgress.cases[question.case].attempts++;if(correct)nounProgress.cases[question.case].correct++}
  }else if(!correct){
   const existing=state.mistakes[key]||{count:0,nounId:null,case:question.case,focus:question.focus};
-  existing.count++;existing.lastDate=today();existing.answer=answer;existing.expected=question.answer;state.mistakes[key]=existing
+  existing.count++;existing.lastDate=today();existing.answer=answer;existing.expected=question.answer;existing.resolved=false;state.mistakes[key]=existing
  }
  save()
 }

@@ -330,21 +330,6 @@ function updateProgress(){
  progressLabel.textContent=answered+' von '+currentList.length+' geprüft'
 }
 function renderDashboard(){
- const totalAccuracy=state.totals.attempts?Math.round(state.totals.correct/state.totals.attempts*100):0;
- section.querySelector('#nDeclensionOverall').textContent=state.totals.correct+' / '+state.totals.attempts;
- section.querySelector('#nDeclensionAccuracy').textContent=totalAccuracy+'%';
- section.querySelector('#nDeclensionCaseStats').innerHTML=CASES.map(key=>{
-  const item=state.totals.cases[key],accuracy=item.attempts?Math.round(item.correct/item.attempts*100):0;
-  return '<div class="n-declension-stat-row"><span>'+CASE_LABELS[key]+'</span><strong>'+item.correct+'/'+item.attempts+'</strong><small>'+accuracy+'%</small></div>'
- }).join('');
- const frequent=Object.entries(state.nouns).sort((a,b)=>b[1].mistakes-a[1].mistakes).filter(([,entry])=>entry.mistakes>0).slice(0,5);
- section.querySelector('#nDeclensionConfused').innerHTML=frequent.length?frequent.map(([id,entry])=>'<li><span>'+escapeHtml(nounMap.get(id)?.nominative||id)+'</span><b>'+entry.mistakes+' Fehler</b></li>').join(''):'<li>Noch keine wiederkehrenden Fehler.</li>';
- const repeats=Object.values(state.mistakes).filter(item=>item.count>=2).sort((a,b)=>b.count-a.count).slice(0,5);
- section.querySelector('#nDeclensionRepeated').innerHTML=repeats.length?repeats.map(item=>'<li><span>'+escapeHtml(nounMap.get(item.nounId)?.nominative||'Erkennung')+' · '+escapeHtml(item.case?CASE_LABELS[item.case]:'Erkennung')+'</span><b>'+item.count+'×</b></li>').join(''):'<li>Noch keine wiederholten Fehler.</li>';
- section.querySelector('#nDeclensionErrorTypes').innerHTML=['noun','article','adjective'].map(key=>{
-  const label={noun:'Nomenendungen',article:'Artikelendungen',adjective:'Adjektivendungen'}[key];
-  return '<div><span>'+label+'</span><b>'+state.totals.errorTypes[key]+'</b></div>'
- }).join('');
  section.querySelector('#nDeclensionMastery').innerHTML=nouns.map(noun=>{
   const item=state.nouns[noun.id],mastery=masteryLabel(item),accuracy=item?.attempts?Math.round(item.correct/item.attempts*100):0,attempts=item?.attempts||0;
   return '<article class="n-mastery-item"><div><strong>'+escapeHtml(noun.nominative)+'</strong><span>'+escapeHtml(noun.meaning)+'</span></div><b class="'+mastery.className+'">'+mastery.label+'</b><small>'+ (attempts?accuracy+'% · '+attempts+' Versuche':'Noch nicht geübt')+'</small><div class="n-mastery-track"><i style="width:'+accuracy+'%"></i></div></article>'

@@ -246,6 +246,82 @@ function currentQuestions(){
  }
  return [...selected,...extras].slice(0,amount)
 }
+function mistakeKey(question){return (question.nounId||'allgemein')+'|'+(question.case||'none')+'|'+(question.focus||'general')}
+function recordAttempt(question,answer,correct){
+ const key=mistakeKey(question);
+ if(question.nounId){
+  const marked=new Set(state.dailyPractice[selectedDate]||[]);
+  marked.add(question.nounId);
+  state.dailyPractice[selectedDate]=[...marked];
+ }
+ state.totals.attempts++;if(correct)state.totals.correct++;
+ if(question.case){state.totals.cases[question.case].attempts++;if(correct)state.totals.cases[question.case].correct++}
+ const errorType=question.errorType||'declension';
+ if(state.totals.errorTypes[errorType]===undefined)state.totals.errorTypes[errorType]=0;
+ if(!correct)state.totals.errorTypes[errorType]++;
+ if(state.mistakes[key]){
+  if(correct)state.mistakes[key].resolved=true;
+  else state.mistakes[key].resolved=false;
+ }
+ const nounProgress=question.nounId?ensureNounProgress(question.nounId):null;
+ if(nounProgress){
+  nounProgress.attempts++;
+  if(correct){nounProgress.correct++;nounProgress.consecutive++}
+  else{
+   nounProgress.mistakes++;nounProgress.consecutive=0;nounProgress.lastMistake=selectedDate;
+   const existing=state.mistakes[key]||{count:0,nounId:question.nounId,case:question.case,focus:question.focus};
+   existing.count++;existing.lastDate=selectedDate;existing.answer=answer;existing.expected=question.answer;existing.resolved=false;state.mistakes[key]=existing
+  }
+  if(question.case){nounProgress.cases[question.case].attempts++;if(correct)nounProgress.cases[question.case].correct++}
+ }else if(!correct){
+  const existing=state.mistakes[key]||{count:0,nounId:null,case:question.case,focus:question.focus};
+  existing.count++;existing.lastDate=today();existing.answer=answer;existing.expected=question.answer;existing.resolved=false;state.mistakes[key]=existing
+ }
+ errorButton.disabled=!targetedMode&&!Object.values(state.mistakes).some(item=>item.count>0&&!item.resolved);
+ save()
+}
+function answerIsCorrect(question,value){return question.accepted.some(answer=>normalize(answer)===normalize(value))}
+function showResult(card,question,value,correct){
+ card.classList.toggle('correct',!!correct);card.classList.toggle('wrong',!correct);
+ card.querySelector('.n-declension-feedback').textContent=correct?'Richtig ✓':'Richtige Lösung: '+question.answer;
+ const explanation=card.querySelector('.n-declension-explanation');
+ explanation.hidden=false;
+ let label='';
+ if(question.focus==='noun')label=' · Fehlerart: Nomenendung.';
+ if(question.focus==='article')label=' · Fehlerart: Artikelendung.';
+ if(question.focus==='adjective')label=' · Fehlerart: Adjektivendung.';
+ explanation.querySelector('span').textContent=question.explanation+label
+}
+function renderQuestion(question,index){
+ const saved=savedEntries()[question.id]||{};
+ const card=document.createElement('article');
+ card.className='n-declension-question';card.dataset.questionId=question.id;
+ const answerField=question.inputType==='select'
+  ?'<select aria-label="Antwort auswählen"><option value="">Bitte auswählen …</option>'+(question.options||[{value:'ja',label:'Ja'},{value:'nein',label:'Nein'}]).map(option=>{
+    const value=typeof option==='string'?option:option.value;
+    const label=typeof option==='string'?option:option.label;
+    return '<option value="'+escapeHtml(value)+'">'+escapeHtml(label)+'</option>'
+   }).join('')+'</select>'
+  :'<input type="text" autocomplete="off" lang="de" spellcheck="true" placeholder="'+(question.level===4?'Korrigierte Wortgruppe':'Antwort eingeben')+'">';
+ const prompt=escapeHtml(question.prompt).replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');
+ card.innerHTML='<p class="n-declension-meta">LEVEL '+question.level+' · '+escapeHtml(levelNames[question.level])+' · AUFGABE '+(index+1)+'</p>'+
+  '<h4>'+prompt+'</h4><label class="n-declension-answer"><span>'+(question.inputType==='select'?'Auswahl':'Deine Antwort')+'</span>'+answerField+'</label>'+
+  '<p class="n-declension-feedback" aria-live="polite"></p><div class="n-declension-explanation" hidden><b>Erklärung</b><span></span></div>';
+ const field=card.querySelector('input,select');field.value=saved.answer||'';
+ const onEdit=()=>{
+  const entry=savedEntries()[question.id]||{};
+  savedEntries()[question.id]={...entry,answer:field.value,checked:false};
+  save();card.classList.remove('correct','wrong');card.querySelector('.n-declension-feedback').textContent='';
+  card.querySelector('.n-declension-explanation').hidden=true;updateProgress()
+ };
+ field.addEventListener('input',onEdit);field.addEventListener('change',onEdit);
+ if(saved.checked)showResult(card,question,saved.answer,saved.correct);
+ return card
+}
+function updateProgress(){
+ const saved=savedEntries(),answered=currentList.filter(question=>saved[question.id]&&saved[question.id].checked).length;
+ progressLabel.textContent=answered+' von '+currentList.length+' geprüft'
+}
 function renderReference(){
  section.querySelector('#nDeclensionReference').innerHTML=nouns.map(noun=>{
   const rows=[['Nominativ',noun.nominative],['Akkusativ',noun.accusative],['Dativ',noun.dative],['Genitiv',noun.genitive]]

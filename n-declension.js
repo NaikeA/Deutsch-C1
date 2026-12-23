@@ -323,7 +323,8 @@ function updateProgress(){
  progressLabel.textContent=answered+' von '+currentList.length+' geprüft'
 }
 function renderReference(){
- section.querySelector('#nDeclensionReference').innerHTML=nouns.map(noun=>{
+ const alphabeticalNouns=[...nouns].sort((a,b)=>a.lemma.localeCompare(b.lemma,'de',{sensitivity:'base'}));
+ section.querySelector('#nDeclensionReference').innerHTML=alphabeticalNouns.map(noun=>{
   const rows=[['Nominativ',noun.nominative],['Akkusativ',noun.accusative],['Dativ',noun.dative],['Genitiv',noun.genitive]]
    .map(([label,form])=>'<tr><th scope="row">'+label+'</th><td><strong>'+escapeHtml(form)+'</strong></td></tr>').join('');
   const examples=noun.examples.map(example=>'<div class="n-example"><span class="n-case-tag">'+CASE_LABELS[example.case]+'</span><p>'+escapeHtml(example.before)+'<strong class="n-highlight">'+escapeHtml(example.form)+'</strong>'+escapeHtml(example.after)+'</p><p class="n-english">'+escapeHtml(example.english)+'</p><small>Endung: '+escapeHtml(example.ending)+'</small></div>').join('');

@@ -9,7 +9,8 @@ const categories={
   articles:'Artikel',
   groups:'Nominalgruppe',
   possessives:'Possessivartikel',
-  adjectives:'Adjektive als Attribute'
+  adjectives:'Adjektive als Attribute',
+  withoutArticle:'Ohne Artikel'
 };
 const caseNames={nom:'Nominativ',acc:'Akkusativ',dat:'Dativ',gen:'Genitiv'};
 const genders={m:'Maskulin',f:'Feminin',n:'Neutrum',p:'Plural'};
@@ -87,7 +88,7 @@ for(const noun of nouns){
       add('adjectives',`adj-ind-${grammaticalCase}-${gender}`,noun.frame[grammaticalCase](`${indArticle} wichtig___ ${nounForm}`),adjectiveEndings.indefinite[grammaticalCase][gender],`Nach dem unbestimmten Artikel lautet die Adjektivendung im ${caseLabel} ${genderLabel}: -${adjectiveEndings.indefinite[grammaticalCase][gender]}.`);
     }
     const strongEnding=adjectiveEndings.none[grammaticalCase][gender];
-    add('adjectives',`adj-strong-${grammaticalCase}-${gender}`,noun.frame[grammaticalCase](`wichtig___ ${nounForm}`),strongEnding,`Ohne Artikel trägt das Adjektiv die starke Endung -${strongEnding} (${caseLabel}, ${genderLabel}).`);
+    add('withoutArticle',`adj-strong-${grammaticalCase}-${gender}`,noun.frame[grammaticalCase](`wichtig___ ${nounForm}`),strongEnding,`Ohne Artikel trägt das Adjektiv die starke Endung -${strongEnding} (${caseLabel}, ${genderLabel}).`);
     for(const owner of owners){
       const ending=possessiveEndings[grammaticalCase][gender];
       const answer=owner.combine?owner.combine(ending):owner.stem+ending;
@@ -117,12 +118,27 @@ function pool(){
 }
 function currentExercises(){
   const source=pool(),amount=Number(countSelect.value),seed=hash(dateInput.value+'|'+activeCategory);
-  const chosen=[],used=new Set();
-  for(let index=0;chosen.length<amount&&index<source.length*2;index++){
-    const position=(seed+index*37+Math.imul(index,index)*11)%source.length;
-    if(!used.has(position)){used.add(position);chosen.push(source[position])}
+  const take=(items,quantity,offset)=>{
+    const chosen=[],used=new Set();
+    for(let index=0;chosen.length<quantity&&index<items.length*2;index++){
+      const position=(seed+offset+index*37+Math.imul(index,index)*11)%items.length;
+      if(!used.has(position)){used.add(position);chosen.push(items[position])}
+    }
+    return chosen
+  };
+  if(activeCategory==='withoutArticle'){
+    const singular=source.filter(item=>!/-p-\d+$/.test(item.id));
+    const plural=source.filter(item=>/-p-\d+$/.test(item.id));
+    const singularItems=take(singular,Math.ceil(amount/2),0);
+    const pluralItems=take(plural,Math.floor(amount/2),7919);
+    const balanced=[];
+    for(let index=0;index<Math.max(singularItems.length,pluralItems.length);index++){
+      if(singularItems[index])balanced.push(singularItems[index]);
+      if(pluralItems[index])balanced.push(pluralItems[index])
+    }
+    return balanced
   }
-  return chosen
+  return take(source,amount,0)
 }
 function stateKey(){return dateInput.value+'|'+activeCategory}
 function entries(){if(!state[stateKey()])state[stateKey()]={};return state[stateKey()]}

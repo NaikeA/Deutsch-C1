@@ -165,7 +165,9 @@ const levelDescriptions={
  5:'Wende die Deklination in komplexen Sätzen mit Nebensätzen, Präpositionen und Possessivformen an.'
 };
 let activeLevel=1,targetedMode=false,currentList=[];
-let selectedDate=/^\d{4}-\d{2}-\d{2}$/.test(state.selectedDate)?state.selectedDate:today();
+let selectedDate=today();
+let dateManuallySelected=false;
+state.selectedDate=selectedDate;
 const dateInput=section.querySelector('#nDeclensionDate');
 const todayButton=section.querySelector('#nDeclensionToday');
 const dailyNounContainer=section.querySelector('#nDeclensionDailyNouns');
@@ -363,10 +365,10 @@ section.querySelector('#nDeclensionRetryErrors').addEventListener('click',()=>{i
 section.querySelectorAll('[data-n-declension-level]').forEach(button=>button.addEventListener('click',()=>{activeLevel=Number(button.dataset.nDeclensionLevel);targetedMode=false;render()}));
 dateInput.addEventListener('change',()=>{
  if(!dateInput.value)return;
- selectedDate=dateInput.value;state.selectedDate=selectedDate;targetedMode=false;save();render()
+ selectedDate=dateInput.value;dateManuallySelected=selectedDate!==today();state.selectedDate=selectedDate;targetedMode=false;save();render()
 });
 todayButton.addEventListener('click',()=>{
- selectedDate=today();state.selectedDate=selectedDate;targetedMode=false;save();render()
+ selectedDate=today();dateManuallySelected=false;state.selectedDate=selectedDate;targetedMode=false;save();render()
 });
 dailyNounContainer.addEventListener('click',event=>{
  const button=event.target.closest('button[data-daily-noun]');
@@ -378,6 +380,15 @@ dailyNounContainer.addEventListener('click',event=>{
 });
 countSelect.value=localStorage.getItem(COUNT_KEY)||'5';
 countSelect.addEventListener('change',()=>{localStorage.setItem(COUNT_KEY,countSelect.value);render()});
+function syncDailyDate(){
+ const current=today();
+ if(dateManuallySelected||selectedDate===current)return;
+ selectedDate=current;state.selectedDate=current;targetedMode=false;save();render()
+}
+window.addEventListener('focus',syncDailyDate);
+window.addEventListener('pageshow',syncDailyDate);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncDailyDate()});
+setInterval(syncDailyDate,60000);
 renderReference();render();
 window.N_DECLENSION_QUESTION_COUNT=bank.length;window.N_DECLENSION_VOCABULARY_COUNT=nouns.length;
 })();

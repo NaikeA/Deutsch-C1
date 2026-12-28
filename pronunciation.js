@@ -57,12 +57,13 @@ const dateInput=$('pronDate');
 const todayButton=$('pronToday');
 let lang='de';
 let voices=[];
-let selectedDate=new Date().toLocaleDateString('sv-SE');
+const today=()=>new Date().toLocaleDateString('sv-SE');
+let selectedDate=today();
+let dateManuallySelected=false;
 let practiced={};
 try{
  const saved=JSON.parse(localStorage.getItem(KEY)||'{}');
  if(saved.lang==='en'||saved.lang==='de')lang=saved.lang;
- if(typeof saved.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(saved.date))selectedDate=saved.date;
  if(saved.practiced&&typeof saved.practiced==='object')practiced=saved.practiced;
 }catch(error){}
 const locale=()=>lang==='de'?'de-DE':'en-US';
@@ -163,13 +164,15 @@ if(dateInput){
  dateInput.addEventListener('change',()=>{
   if(!dateInput.value)return;
   selectedDate=dateInput.value;
+  dateManuallySelected=selectedDate!==today();
   persist();
   render();
  });
 }
 if(todayButton){
  todayButton.addEventListener('click',()=>{
-  selectedDate=new Date().toLocaleDateString('sv-SE');
+  selectedDate=today();
+  dateManuallySelected=false;
   persist();
   render();
  });
@@ -194,6 +197,15 @@ if('speechSynthesis'in window){
  populateVoices();
  window.speechSynthesis.onvoiceschanged=populateVoices;
 }
+function syncDailyDate(){
+ const current=today();
+ if(dateManuallySelected||selectedDate===current)return;
+ selectedDate=current;persist();render()
+}
+window.addEventListener('focus',syncDailyDate);
+window.addEventListener('pageshow',syncDailyDate);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncDailyDate()});
+setInterval(syncDailyDate,60000);
 render();
 window.addEventListener('pagehide',()=>{
  if('speechSynthesis'in window)window.speechSynthesis.cancel();
